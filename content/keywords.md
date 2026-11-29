@@ -56,11 +56,16 @@ Each one gets an article or a glossary term page.
 31. רגולציה של AI בישראל: מה ארגון צריך לדעת (skipped on 2026-11-28: gov.il, eur-lex and EU sites are blocked from the session network)
 32. ה-AI Act האירופי: מה זה אומר לחברה ישראלית (skipped on 2026-11-28: gov.il, eur-lex and EU sites are blocked from the session network)
 33. ~~פרטיות ו-AI: מה מותר להעלות לצ׳אט~~ ✅ `/blog/privacy-and-ai-chat` (2026-11-28). Fallback pick: no open D/E item or data gap; A2, A31 and A32 skipped (sources blocked).
-34. MCP למתחילים: איך מחברים את Claude למערכות של הארגון (sources: Claude docs on MCP connectors; glossary `/glossary/mcp` already ranks, an article can take the how-to intent)
+34. ~~MCP למתחילים: איך מחברים את Claude למערכות של הארגון~~ ✅ `/blog/mcp-for-beginners` (2026-11-29). Fallback pick: no open D/E item or data gap; A2, A31 and A32 still blocked.
 35. Evals לסוכן AI: איך בודקים שסוכן עובד לפני שמעלים אותו (sources: Claude docs "develop tests" and use-case guides; `/glossary/evals` ranks at position 1.8 for "מה זה evals")
 36. Claude בעברית: מה עובד, מה פחות, ואיך מנסחים בקשות (source: Claude docs multilingual support and prompting best practices)
 37. אוטומציות מתוזמנות ב-n8n: דוחות ותזכורות שרצים לבד (sources: n8n Schedule Trigger docs, Gmail and Google Sheets nodes)
 38. Prompt caching: איך מורידים את עלות ה-API של סוכן (source: Claude docs prompt caching; link with `/blog/token-costs-how-to-control-llm-spend`)
+39. Claude עם Google Workspace: לחבר Gmail, יומן ו-Drive ומה לבקש מהם (source: Claude Help Center "Use Google Workspace connectors")
+40. Claude עם Microsoft 365: חיבור, הרשאות ושימושים לארגון (sources: Claude Help Center Microsoft 365 connector setup and security guide)
+41. משימות מתוזמנות ב-Claude Cowork: תדריך בוקר ודוח שבועי שרצים לבד (source: Claude Help Center "Schedule recurring tasks in Claude Cowork")
+42. הזיכרון של Claude: איך הוא עובד, מה הוא זוכר ואיך מנהלים אותו (sources: Claude Help Center articles on memory and chat search)
+43. Hooks ב-Claude Code: כללים שהסוכן לא יכול לעקוף (sources: Claude Code docs hooks guide and best practices)
 
 ## B. Commercial queries close to a purchase (leads)
 Each one gets an article that links to its money page, or a landing page. Don't repeat the RESERVED phrases.
