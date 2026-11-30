@@ -57,9 +57,9 @@ Each one gets an article or a glossary term page.
 32. ה-AI Act האירופי: מה זה אומר לחברה ישראלית (skipped on 2026-11-28: gov.il, eur-lex and EU sites are blocked from the session network)
 33. ~~פרטיות ו-AI: מה מותר להעלות לצ׳אט~~ ✅ `/blog/privacy-and-ai-chat` (2026-11-28). Fallback pick: no open D/E item or data gap; A2, A31 and A32 skipped (sources blocked).
 34. ~~MCP למתחילים: איך מחברים את Claude למערכות של הארגון~~ ✅ `/blog/mcp-for-beginners` (2026-11-29). Fallback pick: no open D/E item or data gap; A2, A31 and A32 still blocked.
-35. Evals לסוכן AI: איך בודקים שסוכן עובד לפני שמעלים אותו (sources: Claude docs "develop tests" and use-case guides; `/glossary/evals` ranks at position 1.8 for "מה זה evals")
-36. Claude בעברית: מה עובד, מה פחות, ואיך מנסחים בקשות (source: Claude docs multilingual support and prompting best practices)
-37. אוטומציות מתוזמנות ב-n8n: דוחות ותזכורות שרצים לבד (sources: n8n Schedule Trigger docs, Gmail and Google Sheets nodes)
+35. Evals לסוכן AI: איך בודקים שסוכן עובד לפני שמעלים אותו. Skipped 2026-11-30: covered by `/glossary/evals`, which ranks for the same query and already walks through building a first eval set. (sources: Claude docs "develop tests" and use-case guides; `/glossary/evals` ranks at position 1.8 for "מה זה evals")
+36. Claude בעברית: מה עובד, מה פחות, ואיך מנסחים בקשות. Skipped 2026-11-30: covered by the Hebrew section of `/blog/what-is-claude`, whose title and keywords hold "Claude בעברית". (source: Claude docs multilingual support and prompting best practices)
+37. ~~אוטומציות מתוזמנות ב-n8n: דוחות ותזכורות שרצים לבד~~ ✅ `/blog/n8n-scheduled-automations` (2026-11-30). Fallback pick: no data gap, B41 covered, A35 and A36 skipped as covered.
 38. Prompt caching: איך מורידים את עלות ה-API של סוכן (source: Claude docs prompt caching; link with `/blog/token-costs-how-to-control-llm-spend`)
 39. Claude עם Google Workspace: לחבר Gmail, יומן ו-Drive ומה לבקש מהם (source: Claude Help Center "Use Google Workspace connectors")
 40. Claude עם Microsoft 365: חיבור, הרשאות ושימושים לארגון (sources: Claude Help Center Microsoft 365 connector setup and security guide)

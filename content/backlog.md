@@ -105,6 +105,7 @@ Create a draft with `npm run new-article -- "ביטוי" --slug slug --hub hub -
 97. ~~כישורי AI בראיון עבודה: מה מעסיקים בודקים ואיך מתכוננים~~ ✅ `/blog/ai-skills-for-job-interviews`
 98. ~~פרטיות ו-AI: מה מותר להעלות לצ'אט ומה עדיף להשאיר בחוץ~~ ✅ `/blog/privacy-and-ai-chat`
 99. ~~MCP למתחילים: איך מחברים את Claude למערכות של הארגון~~ ✅ `/blog/mcp-for-beginners`
+100. ~~אוטומציה מתוזמנת ב-n8n: דוחות ותזכורות שרצים לבד~~ ✅ `/blog/n8n-scheduled-automations`
 
 ## n8n and agents
 41. איך בונים סוכן AI עם n8n לוואטסאפ
