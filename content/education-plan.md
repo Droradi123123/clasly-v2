@@ -45,7 +45,7 @@ The daily article run and the weekly review both read this file. Content items t
 | פרטיות תלמידים ו-AI; AI בבית הספר פרטיות | `/blog/student-privacy-and-ai` (2026-11-14) | top 10, then top 3 |
 | מצב למידה ב-Claude; ללמוד עם AI | `/blog/claude-learning-mode` (2026-11-10) | top 10, then top 3 |
 | מערך שיעור עם AI; מערך שיעור בינה מלאכותית | `/blog/ai-lesson-plan` (2026-11-10) | top 10, then top 3 |
-| קורס chatgpt לסגל אקדמי (41, 24.1); סדנת chatgpt לסגל אקדמי (33, 58.2) | blocked, see section 8 | |
+| קורס chatgpt לסגל אקדמי (343, 22.3); סדנת chatgpt לסגל אקדמי (313, 32.6); סדנת chatgpt לאוניברסיטאות (247, 31.8); סדנת chatgpt למרצים (197, 38.5); קורס chatgpt למרצים (85, 30.2) on 2026-12-01 | `/blog/chatgpt-course-for-faculty` (2026-12-01) | top 10, then top 3 |
 
 ## 4. Phase 1: structure (done on 2026-11-07)
 
@@ -92,7 +92,7 @@ The queue is section E of `content/keywords.md`, ordered by expected value. Afte
 
 ## 8. Blocked or waiting for the owner
 
-- **ChatGPT queries** (74 impressions in total): the session network blocks OpenAI docs, and we never write unsourced claims. If the network allows openai.com later, write "קורס ChatGPT לסגל אקדמי".
+- ~~**ChatGPT queries**~~: unblocked on 2026-12-01, when openai.com and help.openai.com became reachable. Written as `/blog/chatgpt-course-for-faculty`.
 - **Schools as customers:** `src/data/offers.ts` describes universities, colleges and companies, not schools. Teacher articles are informational and point to `/workshops`. If you want to sell to schools and school networks, say so, and we will add a schools offer page with real details.
 
 ## 9. How we measure
