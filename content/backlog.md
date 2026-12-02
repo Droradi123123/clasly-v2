@@ -107,6 +107,7 @@ Create a draft with `npm run new-article -- "ביטוי" --slug slug --hub hub -
 99. ~~MCP למתחילים: איך מחברים את Claude למערכות של הארגון~~ ✅ `/blog/mcp-for-beginners`
 100. ~~אוטומציה מתוזמנת ב-n8n: דוחות ותזכורות שרצים לבד~~ ✅ `/blog/n8n-scheduled-automations`
 101. ~~קורס ChatGPT לסגל אקדמי: מה לומדים, ChatGPT Edu ותרגיל ראשון~~ ✅ `/blog/chatgpt-course-for-faculty`
+102. ~~Prompt caching: איך מורידים את עלות ה-API של סוכן AI~~ ✅ `/blog/prompt-caching-guide`
 
 ## n8n and agents
 41. איך בונים סוכן AI עם n8n לוואטסאפ

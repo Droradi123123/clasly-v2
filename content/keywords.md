@@ -14,7 +14,7 @@ Each one gets an article or a glossary term page.
 
 ### Claude and Anthropic
 1. ~~מה זה Claude ואיך משתמשים בו בעברית~~ ✅ `/blog/what-is-claude`
-2. Claude לעומת ChatGPT: מה מתאים לעבודה
+2. Claude לעומת ChatGPT: מה מתאים לעבודה. Skipped 2026-12-02: the focus phrase is a near-duplicate of `/blog/claude-code-vs-chatgpt-for-building` ("Claude Code לעומת ChatGPT"), and current ChatGPT plan details live on chatgpt.com, which the session network blocks.
 3. ~~Claude Projects: איך מארגנים ידע ושיחות לפי פרויקט~~ ✅ `/blog/claude-projects-guide`
 4. ~~Claude Skills: מה זה ואיך בונים סקיל ראשון~~ ✅ `/blog/claude-skills-guide`
 5. ~~Claude Cowork: מה זה ולמי זה מתאים~~ ✅ `/blog/what-is-claude-cowork`
@@ -60,7 +60,7 @@ Each one gets an article or a glossary term page.
 35. Evals לסוכן AI: איך בודקים שסוכן עובד לפני שמעלים אותו. Skipped 2026-11-30: covered by `/glossary/evals`, which ranks for the same query and already walks through building a first eval set. (sources: Claude docs "develop tests" and use-case guides; `/glossary/evals` ranks at position 1.8 for "מה זה evals")
 36. Claude בעברית: מה עובד, מה פחות, ואיך מנסחים בקשות. Skipped 2026-11-30: covered by the Hebrew section of `/blog/what-is-claude`, whose title and keywords hold "Claude בעברית". (source: Claude docs multilingual support and prompting best practices)
 37. ~~אוטומציות מתוזמנות ב-n8n: דוחות ותזכורות שרצים לבד~~ ✅ `/blog/n8n-scheduled-automations` (2026-11-30). Fallback pick: no data gap, B41 covered, A35 and A36 skipped as covered.
-38. Prompt caching: איך מורידים את עלות ה-API של סוכן (source: Claude docs prompt caching; link with `/blog/token-costs-how-to-control-llm-spend`)
+38. ~~Prompt caching: איך מורידים את עלות ה-API של סוכן~~ ✅ `/blog/prompt-caching-guide` (2026-12-02). Fallback pick: every education gap query is already in the target map, D items need strengthening rather than new pages, E is empty, A2 skipped.
 39. Claude עם Google Workspace: לחבר Gmail, יומן ו-Drive ומה לבקש מהם (source: Claude Help Center "Use Google Workspace connectors")
 40. Claude עם Microsoft 365: חיבור, הרשאות ושימושים לארגון (sources: Claude Help Center Microsoft 365 connector setup and security guide)
 41. משימות מתוזמנות ב-Claude Cowork: תדריך בוקר ודוח שבועי שרצים לבד (source: Claude Help Center "Schedule recurring tasks in Claude Cowork")
