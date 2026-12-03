@@ -61,7 +61,7 @@ Each one gets an article or a glossary term page.
 36. Claude בעברית: מה עובד, מה פחות, ואיך מנסחים בקשות. Skipped 2026-11-30: covered by the Hebrew section of `/blog/what-is-claude`, whose title and keywords hold "Claude בעברית". (source: Claude docs multilingual support and prompting best practices)
 37. ~~אוטומציות מתוזמנות ב-n8n: דוחות ותזכורות שרצים לבד~~ ✅ `/blog/n8n-scheduled-automations` (2026-11-30). Fallback pick: no data gap, B41 covered, A35 and A36 skipped as covered.
 38. ~~Prompt caching: איך מורידים את עלות ה-API של סוכן~~ ✅ `/blog/prompt-caching-guide` (2026-12-02). Fallback pick: every education gap query is already in the target map, D items need strengthening rather than new pages, E is empty, A2 skipped.
-39. Claude עם Google Workspace: לחבר Gmail, יומן ו-Drive ומה לבקש מהם (source: Claude Help Center "Use Google Workspace connectors")
+39. ~~Claude עם Google Workspace: לחבר Gmail, יומן ו-Drive ומה לבקש מהם~~ ✅ `/blog/claude-google-workspace` (2026-12-03). Fallback pick on a day divisible by 3: B41, the only open B item, is covered, and the search data had no unmapped gap.
 40. Claude עם Microsoft 365: חיבור, הרשאות ושימושים לארגון (sources: Claude Help Center Microsoft 365 connector setup and security guide)
 41. משימות מתוזמנות ב-Claude Cowork: תדריך בוקר ודוח שבועי שרצים לבד (source: Claude Help Center "Schedule recurring tasks in Claude Cowork")
 42. הזיכרון של Claude: איך הוא עובד, מה הוא זוכר ואיך מנהלים אותו (sources: Claude Help Center articles on memory and chat search)
@@ -77,7 +77,7 @@ Each one gets an article that links to its money page, or a landing page. Don't 
 38. ~~הרצאת AI לכנס מכירות או לאירוע חברה~~ ✅ `/blog/ai-lecture-for-sales-conference` (section B fallback on 2026-11-15: every education gap query was already mapped).
 39. ~~סדנת פרומפטים לארגון~~ ✅ `/blog/prompt-workshop-for-organizations`
 40. ~~הכשרת AI למנהלים~~ ✅ covered by `/blog/ai-course-for-managers` (2026-11-14).
-41. תוכנית AI לתלמידים ולסטודנטים במוסד אקדמי
+41. תוכנית AI לתלמידים ולסטודנטים במוסד אקדמי. Skipped 2026-12-03: covered by `/blog/ai-course-for-universities-and-colleges` and the academic course guides. There is no schools offer, so the student side stays informational.
 
 ## C. Glossary term pages ("מה זה X")
 Live:

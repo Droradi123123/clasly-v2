@@ -108,6 +108,7 @@ Create a draft with `npm run new-article -- "ביטוי" --slug slug --hub hub -
 100. ~~אוטומציה מתוזמנת ב-n8n: דוחות ותזכורות שרצים לבד~~ ✅ `/blog/n8n-scheduled-automations`
 101. ~~קורס ChatGPT לסגל אקדמי: מה לומדים, ChatGPT Edu ותרגיל ראשון~~ ✅ `/blog/chatgpt-course-for-faculty`
 102. ~~Prompt caching: איך מורידים את עלות ה-API של סוכן AI~~ ✅ `/blog/prompt-caching-guide`
+103. ~~Claude עם Google Workspace: חיבור Gmail, יומן ו-Drive ומה לבקש~~ ✅ `/blog/claude-google-workspace`
 
 ## n8n and agents
 41. איך בונים סוכן AI עם n8n לוואטסאפ
