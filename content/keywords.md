@@ -62,10 +62,15 @@ Each one gets an article or a glossary term page.
 37. ~~אוטומציות מתוזמנות ב-n8n: דוחות ותזכורות שרצים לבד~~ ✅ `/blog/n8n-scheduled-automations` (2026-11-30). Fallback pick: no data gap, B41 covered, A35 and A36 skipped as covered.
 38. ~~Prompt caching: איך מורידים את עלות ה-API של סוכן~~ ✅ `/blog/prompt-caching-guide` (2026-12-02). Fallback pick: every education gap query is already in the target map, D items need strengthening rather than new pages, E is empty, A2 skipped.
 39. ~~Claude עם Google Workspace: לחבר Gmail, יומן ו-Drive ומה לבקש מהם~~ ✅ `/blog/claude-google-workspace` (2026-12-03). Fallback pick on a day divisible by 3: B41, the only open B item, is covered, and the search data had no unmapped gap.
-40. Claude עם Microsoft 365: חיבור, הרשאות ושימושים לארגון (sources: Claude Help Center Microsoft 365 connector setup and security guide)
+40. ~~Claude עם Microsoft 365: חיבור, הרשאות ושימושים לארגון~~ ✅ `/blog/claude-microsoft-365` (2026-12-04). Fallback pick: the search data had no unmapped gap.
 41. משימות מתוזמנות ב-Claude Cowork: תדריך בוקר ודוח שבועי שרצים לבד (source: Claude Help Center "Schedule recurring tasks in Claude Cowork")
 42. הזיכרון של Claude: איך הוא עובד, מה הוא זוכר ואיך מנהלים אותו (sources: Claude Help Center articles on memory and chat search)
 43. Hooks ב-Claude Code: כללים שהסוכן לא יכול לעקוף (sources: Claude Code docs hooks guide and best practices)
+44. Claude ב-Chrome: סוכן שעובד בדפדפן, הרשאות ושימוש בטוח (sources: Claude Help Center "Get started with Claude in Chrome", "Use Claude in Chrome safely", "Claude in Chrome permissions guide"; added 2026-12-04)
+45. Research ב-Claude: מתי להשתמש במחקר מעמיק ומתי בחיפוש רגיל (sources: Claude Help Center "Use Research on Claude" and "When should I use web search, extended thinking, and Research")
+46. שיתוף Artifacts ב-Claude: לבנות כלי קטן ולשתף אותו עם הצוות (source: Claude Help Center "Share artifacts"; check overlap with `/blog/what-is-claude` first)
+47. Claude Meetings: סיכום פגישות מתוך היומן, מה הוא שומר ואיך מנהלים אותו (source: Claude Help Center "Use Claude Meetings"; link with `/blog/ai-document-meeting-summary`)
+48. ניהול Skills בארגון: איך מפיצים Skills לכל הצוות (source: Claude Help Center "Provision and manage skills for your organization"; link with the Claude Skills page)
 
 ## B. Commercial queries close to a purchase (leads)
 Each one gets an article that links to its money page, or a landing page. Don't repeat the RESERVED phrases.
