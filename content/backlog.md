@@ -110,6 +110,7 @@ Create a draft with `npm run new-article -- "ביטוי" --slug slug --hub hub -
 102. ~~Prompt caching: איך מורידים את עלות ה-API של סוכן AI~~ ✅ `/blog/prompt-caching-guide`
 103. ~~Claude עם Google Workspace: חיבור Gmail, יומן ו-Drive ומה לבקש~~ ✅ `/blog/claude-google-workspace`
 104. ~~Claude עם Microsoft 365: חיבור, הרשאות ושימושים לארגון~~ ✅ `/blog/claude-microsoft-365`
+105. ~~משימות מתוזמנות ב-Claude Cowork: תדריך בוקר ודוח שבועי שרצים לבד~~ ✅ `/blog/claude-cowork-scheduled-tasks`
 
 ## n8n and agents
 41. איך בונים סוכן AI עם n8n לוואטסאפ
