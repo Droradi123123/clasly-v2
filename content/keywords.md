@@ -63,7 +63,7 @@ Each one gets an article or a glossary term page.
 38. ~~Prompt caching: איך מורידים את עלות ה-API של סוכן~~ ✅ `/blog/prompt-caching-guide` (2026-12-02). Fallback pick: every education gap query is already in the target map, D items need strengthening rather than new pages, E is empty, A2 skipped.
 39. ~~Claude עם Google Workspace: לחבר Gmail, יומן ו-Drive ומה לבקש מהם~~ ✅ `/blog/claude-google-workspace` (2026-12-03). Fallback pick on a day divisible by 3: B41, the only open B item, is covered, and the search data had no unmapped gap.
 40. ~~Claude עם Microsoft 365: חיבור, הרשאות ושימושים לארגון~~ ✅ `/blog/claude-microsoft-365` (2026-12-04). Fallback pick: the search data had no unmapped gap.
-41. משימות מתוזמנות ב-Claude Cowork: תדריך בוקר ודוח שבועי שרצים לבד (source: Claude Help Center "Schedule recurring tasks in Claude Cowork")
+41. ~~משימות מתוזמנות ב-Claude Cowork: תדריך בוקר ודוח שבועי שרצים לבד~~ ✅ `/blog/claude-cowork-scheduled-tasks` (2026-12-05). Fallback pick: the search data had no unmapped gap.
 42. הזיכרון של Claude: איך הוא עובד, מה הוא זוכר ואיך מנהלים אותו (sources: Claude Help Center articles on memory and chat search)
 43. Hooks ב-Claude Code: כללים שהסוכן לא יכול לעקוף (sources: Claude Code docs hooks guide and best practices)
 44. Claude ב-Chrome: סוכן שעובד בדפדפן, הרשאות ושימוש בטוח (sources: Claude Help Center "Get started with Claude in Chrome", "Use Claude in Chrome safely", "Claude in Chrome permissions guide"; added 2026-12-04)
