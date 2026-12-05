@@ -102,8 +102,8 @@ async function pullGa4(token: string, propertyId: string, startDate: string, end
 
 async function pullGsc(token: string, site: string, startDate: string, endDate: string) {
   const base = `https://searchconsole.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}`;
-  const query = (dimensions: string[], rowLimit = 250) =>
-    post(`${base}/searchAnalytics/query`, token, { startDate, endDate, dimensions, rowLimit, dataState: 'all' }).then((r) =>
+  const query = (dimensions: string[], rowLimit = 250, type = 'web') =>
+    post(`${base}/searchAnalytics/query`, token, { startDate, endDate, dimensions, rowLimit, type, dataState: 'all' }).then((r) =>
       (r.rows ?? []).map((row: any) => ({ keys: row.keys ?? [], clicks: row.clicks, impressions: row.impressions, ctr: row.ctr, position: row.position })),
     );
   const [totals, daily, queries, pages, queryPages, devices, countries, sitemaps] = await Promise.all([
@@ -116,7 +116,12 @@ async function pullGsc(token: string, site: string, startDate: string, endDate: 
     query(['country'], 10),
     fetch(`${base}/sitemaps`, { headers: { authorization: `Bearer ${token}` } }).then((r) => r.json()).then((b: any) => b.sitemap ?? []),
   ]);
-  return { totals: totals[0] ?? {}, daily, queries, pages, queryPages, devices, countries, sitemaps };
+  // Google Discover has no query dimension. A Discover failure (e.g. no Discover data yet) must not
+  // drop the web search snapshot, so it is caught and stored as an error inside the payload.
+  const discover = await Promise.all([query([], 1, 'discover'), query(['date'], 100, 'discover'), query(['page'], 100, 'discover')])
+    .then(([dTotals, dDaily, dPages]) => ({ totals: dTotals[0] ?? {}, daily: dDaily, pages: dPages }))
+    .catch((e) => ({ error: safeError(e) }));
+  return { totals: totals[0] ?? {}, daily, queries, pages, queryPages, devices, countries, sitemaps, discover };
 }
 
 /** Pulls the last 28 days from GA4 and Search Console and stores one snapshot row per source. */
