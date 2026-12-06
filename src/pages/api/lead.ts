@@ -44,6 +44,10 @@ export const POST: APIRoute = async ({ request, locals }) => {
   }
 
   const page = str(form.get('page'), 200);
+  // How the visitor found us: their own answer, plus where the visit started (first touch from the browser).
+  const heardFrom = str(form.get('heard_from'), 60);
+  const landing = str(form.get('landing'), 200);
+  const attribution = [heardFrom && `שמעו עלינו: ${heardFrom}`, landing && `עמוד כניסה: ${landing}`].filter(Boolean).join(' | ') || null;
   const referer = request.headers.get('referer');
   const lead: LeadInsert = {
     source: 'form',
@@ -57,8 +61,9 @@ export const POST: APIRoute = async ({ request, locals }) => {
     name,
     organization,
     contact,
-    summary: null,
-    ...utmFromUrl(referer),
+    summary: attribution,
+    // UTM tags sit on the landing URL, not on the page with the form.
+    ...utmFromUrl(landing ? `https://realai.co.il${landing}` : referer),
     referrer: str(form.get('referrer'), 500) ?? referer,
   };
 

@@ -7,6 +7,8 @@ const { audienceType = '', topic = '', compact = false } = Astro.props;
   <input type="hidden" name="audience_type" value={audienceType} />
   <input type="hidden" name="topic" value={topic} />
   <input type="hidden" name="page" value={Astro.url.pathname} />
+  <input type="hidden" name="referrer" value="" />
+  <input type="hidden" name="landing" value="" />
   <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
   <div class={`grid gap-4 ${compact ? '' : 'sm:grid-cols-2'}`}>
     <label class="block text-sm">
@@ -24,6 +26,18 @@ const { audienceType = '', topic = '', compact = false } = Astro.props;
     <label class="block text-sm sm:col-span-2">
       <span class="font-bold">מה אתם צריכים?</span>
       <textarea name="message" required minlength="10" rows="3" placeholder="לדוגמה: סדנת n8n לצוות תפעול של 20 אנשים, בחודש הבא" class="mt-1 w-full rounded-[3px] border border-line bg-elev px-3 py-2.5 focus:border-accent"></textarea>
+    </label>
+    <label class="block text-sm sm:col-span-2">
+      <span class="font-bold">איך שמעתם עלינו? <span class="font-normal text-muted">(לא חובה)</span></span>
+      <select name="heard_from" class="mt-1 w-full rounded-[3px] border border-line bg-elev px-3 py-2.5 focus:border-accent">
+        <option value="">בחרו</option>
+        <option>חיפוש בגוגל</option>
+        <option>ChatGPT או כלי AI אחר</option>
+        <option>לינקדאין</option>
+        <option>המלצה מחבר או קולגה</option>
+        <option>הרצאה או סדנה שהשתתפתי בה</option>
+        <option>אחר</option>
+      </select>
     </label>
   </div>
   {SITE.turnstileSiteKey && <div class="cf-turnstile mt-4" data-sitekey={SITE.turnstileSiteKey} data-language="he"></div>}
@@ -50,6 +64,14 @@ const { audienceType = '', topic = '', compact = false } = Astro.props;
         const field = form.elements.namedItem(name) as HTMLInputElement;
         if (!field.checkValidity()) { err.textContent = messages[name]; err.classList.remove('hidden'); field.focus(); return; }
       }
+      // Where the visit started (set by src/lib/client.ts), so the lead says how the visitor found us.
+      try {
+        const ft = JSON.parse(sessionStorage.getItem('ft') || 'null');
+        if (ft) {
+          (form.elements.namedItem('referrer') as HTMLInputElement).value = ft.ref || '';
+          (form.elements.namedItem('landing') as HTMLInputElement).value = ft.landing || '';
+        }
+      } catch {}
       const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
       btn.disabled = true;
       try {
