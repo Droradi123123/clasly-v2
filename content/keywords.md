@@ -88,6 +88,7 @@ Each one gets an article that links to its money page, or a landing page. Don't 
 39. ~~סדנת פרומפטים לארגון~~ ✅ `/blog/prompt-workshop-for-organizations`
 40. ~~הכשרת AI למנהלים~~ ✅ covered by `/blog/ai-course-for-managers` (2026-11-14).
 41. תוכנית AI לתלמידים ולסטודנטים במוסד אקדמי. Skipped 2026-12-03: covered by `/blog/ai-course-for-universities-and-colleges` and the academic course guides. There is no schools offer, so the student side stays informational.
+42. סדנת AI לחברת תעשייה וייצור: מנהלה, פיתוח וניהול ייצור, עם אוטומציה על המשימות היומיומיות. Added 2026-12-06 from a real inbound request by an industrial manufacturer (the first email lead), so it goes first in the next section B run. Link to `/workshops` and `/companies`; facts on formats only from `src/data/offers.ts`; never name the company.
 
 ## C. Glossary term pages ("מה זה X")
 Live:

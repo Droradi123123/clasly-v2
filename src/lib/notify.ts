@@ -13,6 +13,7 @@ export async function notifyNewLead(lead: LeadInsert & { id: string | null }) {
     `יצירת קשר: ${lead.contact ?? ''}`,
     `קהל: ${lead.audience_type ?? 'לא ידוע'} | עמוד: ${lead.page ?? ''}`,
     `נושא: ${lead.topic ?? ''}`,
+    `מקור: ${lead.summary ?? 'לא ידוע'} | הגיעו מ: ${lead.referrer ?? 'ישיר או לא ידוע'}`,
     '',
     lead.message ?? '',
     '',
