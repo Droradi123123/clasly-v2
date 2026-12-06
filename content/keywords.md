@@ -64,13 +64,18 @@ Each one gets an article or a glossary term page.
 39. ~~Claude עם Google Workspace: לחבר Gmail, יומן ו-Drive ומה לבקש מהם~~ ✅ `/blog/claude-google-workspace` (2026-12-03). Fallback pick on a day divisible by 3: B41, the only open B item, is covered, and the search data had no unmapped gap.
 40. ~~Claude עם Microsoft 365: חיבור, הרשאות ושימושים לארגון~~ ✅ `/blog/claude-microsoft-365` (2026-12-04). Fallback pick: the search data had no unmapped gap.
 41. ~~משימות מתוזמנות ב-Claude Cowork: תדריך בוקר ודוח שבועי שרצים לבד~~ ✅ `/blog/claude-cowork-scheduled-tasks` (2026-12-05). Fallback pick: the search data had no unmapped gap.
-42. הזיכרון של Claude: איך הוא עובד, מה הוא זוכר ואיך מנהלים אותו (sources: Claude Help Center articles on memory and chat search)
+42. ~~הזיכרון של Claude: איך הוא עובד, מה הוא זוכר ואיך מנהלים אותו~~ ✅ `/blog/claude-memory-guide` (2026-12-06). Fallback pick: no unmapped search gap, and section B (day divisible by 3) had no open items.
 43. Hooks ב-Claude Code: כללים שהסוכן לא יכול לעקוף (sources: Claude Code docs hooks guide and best practices)
 44. Claude ב-Chrome: סוכן שעובד בדפדפן, הרשאות ושימוש בטוח (sources: Claude Help Center "Get started with Claude in Chrome", "Use Claude in Chrome safely", "Claude in Chrome permissions guide"; added 2026-12-04)
 45. Research ב-Claude: מתי להשתמש במחקר מעמיק ומתי בחיפוש רגיל (sources: Claude Help Center "Use Research on Claude" and "When should I use web search, extended thinking, and Research")
 46. שיתוף Artifacts ב-Claude: לבנות כלי קטן ולשתף אותו עם הצוות (source: Claude Help Center "Share artifacts"; check overlap with `/blog/what-is-claude` first)
 47. Claude Meetings: סיכום פגישות מתוך היומן, מה הוא שומר ואיך מנהלים אותו (source: Claude Help Center "Use Claude Meetings"; link with `/blog/ai-document-meeting-summary`)
 48. ניהול Skills בארגון: איך מפיצים Skills לכל הצוות (source: Claude Help Center "Provision and manage skills for your organization"; link with the Claude Skills page)
+49. מגבלות שימוש ב-Claude: למה נגמרות ההודעות ואיך עובדים חכם יותר (source: Claude Help Center "Usage limit best practices"; added 2026-12-06)
+50. יצירת קבצים ב-Claude: Excel, Word, PowerPoint ו-PDF מתוך שיחה (source: Claude Help Center "Create and edit files with Claude"; link with `/blog/ai-for-excel`)
+51. מצב קולי ב-Claude: לדבר עם AI בדרך לעבודה, מה עובד ומה לא (source: Claude Help Center "Use voice mode")
+52. Connectors ב-Claude: מה זה, איך מחברים ומה ההבדל בין מחשב לדפדפן (sources: Claude Help Center "Use connectors to extend Claude's capabilities", "When to use desktop and web connectors"; check overlap with `/blog/mcp-for-beginners` first)
+53. Plugins ב-Claude: לנהל Skills, Connectors ותוספים מעמוד אחד (sources: Claude Help Center "Manage plugins, skills, and connectors from one Plugins page", "Browse skills, connectors, and plugins in one directory")
 
 ## B. Commercial queries close to a purchase (leads)
 Each one gets an article that links to its money page, or a landing page. Don't repeat the RESERVED phrases.
