@@ -65,7 +65,7 @@ Each one gets an article or a glossary term page.
 40. ~~Claude עם Microsoft 365: חיבור, הרשאות ושימושים לארגון~~ ✅ `/blog/claude-microsoft-365` (2026-12-04). Fallback pick: the search data had no unmapped gap.
 41. ~~משימות מתוזמנות ב-Claude Cowork: תדריך בוקר ודוח שבועי שרצים לבד~~ ✅ `/blog/claude-cowork-scheduled-tasks` (2026-12-05). Fallback pick: the search data had no unmapped gap.
 42. ~~הזיכרון של Claude: איך הוא עובד, מה הוא זוכר ואיך מנהלים אותו~~ ✅ `/blog/claude-memory-guide` (2026-12-06). Fallback pick: no unmapped search gap, and section B (day divisible by 3) had no open items.
-43. Hooks ב-Claude Code: כללים שהסוכן לא יכול לעקוף (sources: Claude Code docs hooks guide and best practices)
+43. ~~Hooks ב-Claude Code: כללים שהסוכן לא יכול לעקוף~~ ✅ `/blog/claude-code-hooks` (2026-12-07). Fallback pick: the search data had no unmapped gap.
 44. Claude ב-Chrome: סוכן שעובד בדפדפן, הרשאות ושימוש בטוח (sources: Claude Help Center "Get started with Claude in Chrome", "Use Claude in Chrome safely", "Claude in Chrome permissions guide"; added 2026-12-04)
 45. Research ב-Claude: מתי להשתמש במחקר מעמיק ומתי בחיפוש רגיל (sources: Claude Help Center "Use Research on Claude" and "When should I use web search, extended thinking, and Research")
 46. שיתוף Artifacts ב-Claude: לבנות כלי קטן ולשתף אותו עם הצוות (source: Claude Help Center "Share artifacts"; check overlap with `/blog/what-is-claude` first)
