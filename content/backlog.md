@@ -113,6 +113,7 @@ Create a draft with `npm run new-article -- "ביטוי" --slug slug --hub hub -
 105. ~~משימות מתוזמנות ב-Claude Cowork: תדריך בוקר ודוח שבועי שרצים לבד~~ ✅ `/blog/claude-cowork-scheduled-tasks`
 106. ~~הזיכרון של Claude: איך הוא עובד ואיך מנהלים אותו~~ ✅ `/blog/claude-memory-guide`
 107. ~~Hooks ב-Claude Code: כללים שהסוכן לא יכול לעקוף~~ ✅ `/blog/claude-code-hooks`
+108. ~~Claude ב-Chrome: סוכן שעובד בדפדפן, הרשאות ושימוש בטוח~~ ✅ `/blog/claude-in-chrome-guide`
 
 ## n8n and agents
 41. איך בונים סוכן AI עם n8n לוואטסאפ
