@@ -21,7 +21,7 @@ const { audienceType = '', topic = '', compact = false } = Astro.props;
     </label>
     <label class="block text-sm sm:col-span-2">
       <span class="font-bold">טלפון או אימייל</span>
-      <input name="contact" required autocomplete="on" inputmode="email" class="mt-1 w-full rounded-[3px] border border-line bg-elev px-3 py-2.5 focus:border-accent" />
+      <input name="contact" required autocomplete="on" placeholder="054-0000000 או name@company.co.il" dir="auto" class="mt-1 w-full rounded-[3px] border border-line bg-elev px-3 py-2.5 focus:border-accent" />
     </label>
     <label class="block text-sm sm:col-span-2">
       <span class="font-bold">מה אתם צריכים?</span>
@@ -48,6 +48,7 @@ const { audienceType = '', topic = '', compact = false } = Astro.props;
 </form>
 {SITE.turnstileSiteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 <script>
+  import { isValidContact } from '@/lib/contact';
   const messages: Record<string, string> = {
     name: 'הזינו שם (לפחות 2 תווים).',
     organization: 'הזינו את שם הארגון.',
@@ -62,7 +63,7 @@ const { audienceType = '', topic = '', compact = false } = Astro.props;
       err.classList.add('hidden'); ok.classList.add('hidden');
       for (const name of Object.keys(messages)) {
         const field = form.elements.namedItem(name) as HTMLInputElement;
-        if (!field.checkValidity()) { err.textContent = messages[name]; err.classList.remove('hidden'); field.focus(); return; }
+        if (!field.checkValidity() || (name === 'contact' && !isValidContact(field.value))) { err.textContent = messages[name]; err.classList.remove('hidden'); field.focus(); return; }
       }
       // Where the visit started (set by src/lib/client.ts), so the lead says how the visitor found us.
       try {

@@ -3,6 +3,7 @@
  * "AI ל[מקצוע]" page: sourced MDX body, prompts from the library for the matching roles, FAQ and a contextual CTA.
  * Content: src/content/professions/<slug>.mdx.
  */
+import InlineCTA from '@/components/InlineCTA.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import FAQ from '@/components/FAQ.astro';
@@ -53,6 +54,7 @@ const schema = [
           </nav>
         )}
         <div class="prose"><Content /></div>
+        <InlineCTA mobileOnly title={`${offer.name} ל${d.profession}`} text={offer.value} whatsappMessage={`שלום, קראתי את "AI ל${d.profession}" ואשמח לשמוע על ${offer.name} לצוות שלנו.`} trackLabel={`ai-for:${d.slug}`} />
       </div>
       <aside class="space-y-4 lg:sticky lg:top-24 lg:self-start">
         <div class="card p-5">

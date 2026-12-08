@@ -10,10 +10,11 @@ const wa = whatsappUrl('שלום, אשמח לשמוע על הרצאות וסדנ
       <Wordmark />
     </a>
     <nav aria-label="ניווט ראשי" class="hidden md:block">
-      <ul class="flex items-center gap-7 text-[0.95rem] font-bold">
+      <ul class="flex items-center gap-4 text-[0.95rem] font-bold lg:gap-7">
         {NAV.map((item) => (
           <li><a href={item.href} class={`underline-offset-[.45em] decoration-2 hover:underline hover:decoration-accent ${current.startsWith(item.href) ? 'underline decoration-accent' : ''}`} aria-current={current.startsWith(item.href) ? 'page' : undefined}>{item.label}</a></li>
         ))}
+        <li><a href="/contact" class={`underline-offset-[.45em] decoration-2 hover:underline hover:decoration-accent ${current.startsWith('/contact') ? 'underline decoration-accent' : ''}`} aria-current={current.startsWith('/contact') ? 'page' : undefined}>צרו קשר</a></li>
       </ul>
     </nav>
     <div class="flex items-center gap-3">
