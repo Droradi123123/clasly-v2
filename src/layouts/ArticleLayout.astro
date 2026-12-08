@@ -1,4 +1,5 @@
 ---
+import InlineCTA from '@/components/InlineCTA.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import FAQ from '@/components/FAQ.astro';
@@ -69,6 +70,7 @@ const ctaByOffer: Record<string, string> = {
         <div class="prose">
           <slot />
         </div>
+        <InlineCTA mobileOnly title={ctaByOffer[d.relatedOffer]} text={`${offer.value} נחזור אליכם תוך יום עסקים.`} whatsappMessage={`שלום, קראתי את "${d.title}" ואשמח לשמוע על ${offer.name} בנושא ${topic.name}.`} trackLabel={`article:${d.slug}`} />
       </div>
       <aside class="space-y-4 lg:sticky lg:top-24 lg:self-start">
         <div class="card p-5">

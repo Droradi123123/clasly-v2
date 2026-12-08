@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { isValidContact } from '@/lib/contact';
 import { getEnv, clientIp, json } from '@/lib/env';
 import { rateLimit } from '@/lib/ratelimit';
 import { db, insertLead, utmFromUrl, audienceFromPage, type LeadInsert } from '@/lib/db';
@@ -36,7 +37,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
   const message = str(form.get('message'), 2000);
   if (!name || name.length < 2) return json({ error: 'נא להזין שם.' }, 400);
   if (!organization) return json({ error: 'נא להזין את שם הארגון.' }, 400);
-  if (!contact || !/(@|\d{7,})/.test(contact)) return json({ error: 'נא להזין טלפון או אימייל תקינים.' }, 400);
+  if (!contact || !isValidContact(contact)) return json({ error: 'נא להזין טלפון או אימייל תקינים.' }, 400);
   if (!message || message.length < 10) return json({ error: 'ספרו לנו בכמה מילים מה אתם צריכים.' }, 400);
 
   if (!(await verifyTurnstile(env.TURNSTILE_SECRET_KEY, str(form.get('cf-turnstile-response'), 4000), ip))) {

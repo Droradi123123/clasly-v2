@@ -102,7 +102,7 @@ export const FOOTER_LINKS = {
     { href: '/tools/prompts', label: 'ספריית פרומפטים' },
     { href: '/tools/ai-roi-calculator', label: 'מחשבון ROI ל-AI' },
     { href: '/how-this-site-was-built', label: 'איך נבנה האתר' },
-    { href: '/contact', label: 'צור קשר' },
+    { href: '/contact', label: 'צרו קשר' },
   ],
   legal: [
     { href: '/accessibility', label: 'הצהרת נגישות' },

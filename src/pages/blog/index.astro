@@ -1,4 +1,6 @@
 ---
+import InlineCTA from '@/components/InlineCTA.astro';
+import CTA from '@/components/CTA.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import { getCollection } from 'astro:content';
@@ -33,7 +35,8 @@ const schema = [breadcrumbSchema(crumbs), collectionPageSchema({ name: title, de
         </li>
       ))}
     </ul>
-    {byTopic.map((g) => (
+    <InlineCTA class="mt-12" title="רוצים שהצוות ילמד את זה בפועל?" text="הרצאות, סדנאות וקורסים על הנושאים בבלוג, מותאמים לארגון שלכם. נחזור תוך יום עסקים." whatsappMessage="שלום, קראתי בבלוג ואשמח לשמוע על הרצאה או סדנת AI לארגון שלנו." trackLabel="blog-index" />
+    {byTopic.map((g, i) => (<>
       <section class="mt-14" aria-labelledby={`topic-${g.topic.slug}`}>
         <div class="flex items-baseline justify-between gap-4">
           <h2 id={`topic-${g.topic.slug}`} class="h2">{g.topic.name}</h2>
@@ -45,6 +48,8 @@ const schema = [breadcrumbSchema(crumbs), collectionPageSchema({ name: title, de
           ))}
         </ul>
       </section>
-    ))}
+      {i === 2 && <InlineCTA class="mt-14" title="שאלה על הטמעה אצלכם?" text="ספרו לנו מה הארגון צריך, ונחזור עם כיוון ראשון לתוכנית." whatsappMessage="שלום, קראתי בבלוג ואשמח להתייעץ על AI בארגון שלנו." trackLabel="blog-index-2" />}
+    </>))}
   </section>
+  <CTA title="בואו נבנה לכם את ההרצאה הנכונה" whatsappMessage="שלום, קראתי בבלוג ואשמח לשמוע על הרצאות וסדנאות AI לארגון שלנו." trackLabel="blog-index-cta" />
 </BaseLayout>

@@ -3,6 +3,7 @@
  * Glossary term page ("מה זה X?"): answer-first explanation of one AI term, sourced, linked to its hub and offer.
  * Content lives in src/content/glossary/<slug>.mdx; the short definition on /glossary links here.
  */
+import InlineCTA from '@/components/InlineCTA.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import FAQ from '@/components/FAQ.astro';
@@ -63,6 +64,7 @@ const schema = [
       <div class="prose">
         <Content />
       </div>
+      <InlineCTA mobileOnly title="רוצים שהצוות ילמד את זה?" text={offer.value} whatsappMessage={`שלום, קראתי על ${d.term} ואשמח לשמוע על ${offer.name} לצוות שלנו.`} trackLabel={`term:${d.slug}`} />
       <aside class="space-y-4 lg:sticky lg:top-24 lg:self-start">
         <div class="card p-5">
           <p class="eyebrow">רוצים שהצוות ילמד את זה?</p>
