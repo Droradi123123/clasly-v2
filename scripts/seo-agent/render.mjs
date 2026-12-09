@@ -48,6 +48,7 @@ const date = F.generated_at?.slice(0, 10);
 
 const html = `<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>סוכן SEO יומי</title>
+<meta name="claude:search" content="Private daily SEO dashboard for a Hebrew website. Shows the search-to-lead funnel, key figures with week-over-week change, the agent's analysis, findings, pages, queries and past experiments. A right-to-left analytics report with tables.">
 <style>
 :root{--bg:#fafaf7;--card:#fff;--ink:#141414;--muted:#6b6b66;--rule:#e2e2dd;--accent:#1f3fd1;--soft:#e9edfd;--up:#0f7a3d;--down:#b42318;--hi:#b42318;--md:#a15c00;--lo:#6b6b66}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--card:#1c1c1c;--ink:#f2f2ee;--muted:#a3a39c;--rule:#33332f;--accent:#8ea2ff;--soft:#22263a;--up:#4cc27a;--down:#ff7a6b;--hi:#ff7a6b;--md:#f0b45a}}

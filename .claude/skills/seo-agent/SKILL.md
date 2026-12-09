@@ -93,5 +93,5 @@ node scripts/seo-agent/collect.mjs --out "$OUT"
   - **מה עשיתי היום:** כל שינוי, באיזה עמוד, ומה מצפים שיקרה.
   - **מה אני ממליץ שתעשה:** רק דברים שדורשים אותו, עם לינק ישיר.
   - **מה אני מודד:** שינויים קודמים ומה הסטטוס שלהם.
-- `node scripts/seo-agent/render.mjs --out "$OUT"`, ואז מפרסמים את `$OUT/dashboard.html` עם כלי ה-Artifact לאותה כתובת בכל יום: https://claude.ai/artifact/SEO_DASHBOARD_URL (publish עם `url` הזה; אם הכתובת לא קיימת עדיין, יוצרים חדש ומעדכנים את השורה הזו).
+- `node scripts/seo-agent/render.mjs --out "$OUT"`, ואז מפרסמים את `$OUT/dashboard.html` עם כלי ה-Artifact לאותה כתובת בכל יום: https://claude.ai/artifact/GeUfhvaU7yrW2L3rLnS5sW (publish עם `url` הזה, בלי `icon`). הדשבורד פרטי ולא נכנס לריפו.
 - דיווח בצ'אט, בעברית ובקצרה: שורה תחתונה, מה נעשה (עם קישור ל-PR), מה צריך ממנו (אם בכלל), ולינק לדשבורד.
