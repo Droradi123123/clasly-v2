@@ -10,7 +10,7 @@
  *     Also fetched for 7 and 28 days ago (?at=) for trends, and for each changelog date to judge past changes.
  *   - The live site: robots.txt, the sitemaps, and every page in them (status, title, description, canonical,
  *     robots meta, H1, JSON-LD, internal links, images without alt).
- *   - content/seo-agent/changelog.md (changes the agent made, to evaluate after 14+ days).
+ *   - content/seo-agent/changelog.md and content/ux-agent/changelog.md (changes the agents made, to evaluate after 14+ days).
  * Writes to <dir>: data.json (raw), findings.json (computed), report.md (for the agent to read and think on).
  * Nothing here is written to the repo: the repo is public and the numbers are private.
  */
@@ -99,11 +99,19 @@ async function crawl() {
 }
 
 // ---------- changelog ----------
+// Both agents log here: SEO changes and UX changes, each judged before and after on the same page.
+const CHANGELOGS = [['seo', join('content', 'seo-agent', 'changelog.md')], ['ux', join('content', 'ux-agent', 'changelog.md')]];
 function readChangelog() {
-  const f = join('content', 'seo-agent', 'changelog.md');
-  if (!existsSync(f)) return [];
-  return readFileSync(f, 'utf8').split('\n').map((l) => l.match(/^- (\d{4}-\d{2}-\d{2}) \| (\/\S*) \| ([^|]+)\|(.*)$/)).filter(Boolean)
-    .map((m) => ({ date: m[1], page: m[2].replace(/\/$/, '') || '/', type: m[3].trim(), note: m[4].trim() }));
+  return CHANGELOGS.flatMap(([agent, f]) => (existsSync(f) ? readFileSync(f, 'utf8').split('\n') : [])
+    .map((l) => l.match(/^- (\d{4}-\d{2}-\d{2}) \| (\/\S*) \| ([^|]+)\|(.*)$/)).filter(Boolean)
+    .map((m) => ({ agent, date: m[1], page: m[2].replace(/\/$/, '') || '/', type: m[3].trim(), note: m[4].trim() })));
+}
+// On-site behavior of one landing page in one /api/seo-data response: GA4 landing sessions and our contact clicks.
+function onsite(resp, page) {
+  if (!resp || resp.error) return null;
+  const g = (resp.ga4?.payload?.landingPages ?? []).find((r) => pathOf(r.landingPage) === page) ?? {};
+  const contact = (resp.events?.by_page ?? []).filter((r) => pathOf(r.page || '/') === page && CTA_EVENTS.includes(r.event) && r.event !== 'lead_form_submit').reduce((a, r) => a + r.n, 0);
+  return { sessions: g.sessions ?? 0, engagement: g.engagementRate ?? null, contact_clicks: contact };
 }
 
 // ---------- analysis ----------
@@ -241,7 +249,8 @@ function analyze(now, prev7, prev28, crawlData, changelog, baselines) {
     const before = (baselines[c.date]?.gsc?.payload?.pages ?? []).find((r) => pathOf(r.keys[0]) === c.page);
     const after = pages.find((x) => x.page === c.page);
     const ageDays = Math.round((Date.now() - Date.parse(c.date)) / 86400000);
-    return { ...c, age_days: ageDays, ready: ageDays >= 14, before: before ? { impressions: before.impressions, clicks: before.clicks, ctr: before.ctr, position: before.position } : null, after: after ? { impressions: after.impressions, clicks: after.clicks, ctr: after.ctr, position: after.position } : null };
+    return { ...c, age_days: ageDays, ready: ageDays >= 14, before: before ? { impressions: before.impressions, clicks: before.clicks, ctr: before.ctr, position: before.position } : null, after: after ? { impressions: after.impressions, clicks: after.clicks, ctr: after.ctr, position: after.position } : null,
+      onsite_before: onsite(baselines[c.date], c.page), onsite_after: onsite(now, c.page) };
   });
 
   const order = { high: 0, medium: 1, low: 2 };
@@ -274,8 +283,10 @@ function report(F) {
   L.push('## Leads (counts only)', '', `Total 28 days: ${F.leads.total_28d}. By source: ${JSON.stringify(F.leads.by_source)}. Heard from: ${JSON.stringify(F.leads.heard_from)}. By landing page: ${JSON.stringify(F.leads.by_landing)}.`, '');
   if (F.discover) L.push(`Discover: ${JSON.stringify(F.discover)}`, '');
   if (F.technical) L.push(`## Technical (${F.technical.pages_crawled} pages crawled, ${F.technical.sitemap_urls} in sitemaps)`, '', table(F.technical.issues.slice(0, 80), [['Page', (r) => r[0]], ['Issue', (r) => r[1]]]), F.technical.crawl_errors.length ? `Crawl errors: ${F.technical.crawl_errors.join('; ')}\n` : '');
-  L.push('## Past changes (content/seo-agent/changelog.md)', '', table(F.experiments, [['Date', (r) => r.date], ['Page', (r) => r.page], ['Change', (r) => r.type], ['Age', (r) => `${r.age_days}d${r.ready ? '' : ' (wait)'}`],
-    ['Before imp/ctr/pos', (r) => (r.before ? `${r.before.impressions} / ${pct(r.before.ctr)} / ${r1(r.before.position)}` : 'n/a')], ['Now imp/ctr/pos', (r) => (r.after ? `${r.after.impressions} / ${pct(r.after.ctr)} / ${r1(r.after.position)}` : 'n/a')]]));
+  const os = (o) => (o ? `${o.sessions} / ${pct(o.engagement)} / ${o.contact_clicks}` : 'n/a');
+  L.push('## Past changes (content/seo-agent and content/ux-agent changelogs)', '', table(F.experiments, [['Date', (r) => r.date], ['Agent', (r) => r.agent], ['Page', (r) => r.page], ['Change', (r) => r.type], ['Age', (r) => `${r.age_days}d${r.ready ? '' : ' (wait)'}`],
+    ['Before imp/ctr/pos', (r) => (r.before ? `${r.before.impressions} / ${pct(r.before.ctr)} / ${r1(r.before.position)}` : 'n/a')], ['Now imp/ctr/pos', (r) => (r.after ? `${r.after.impressions} / ${pct(r.after.ctr)} / ${r1(r.after.position)}` : 'n/a')],
+    ['Before sessions/engaged/contact', (r) => os(r.onsite_before)], ['Now sessions/engaged/contact', (r) => os(r.onsite_after)]]));
   return L.join('\n');
 }
 

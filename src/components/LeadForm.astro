@@ -41,7 +41,7 @@ const { audienceType = '', topic = '', compact = false } = Astro.props;
     </label>
   </div>
   {SITE.turnstileSiteKey && <div class="cf-turnstile mt-4" data-sitekey={SITE.turnstileSiteKey} data-language="he"></div>}
-  <p id="form-help" class="mt-3 text-xs text-muted">נחזור אליכם תוך יום עסקים. הפרטים משמשים רק למענה על הפנייה.</p>
+  <p id="form-help" class="mt-3 text-sm text-muted">נחזור אליכם תוך יום עסקים. הפרטים משמשים רק למענה על הפנייה.</p>
   <p class="form-error mt-2 hidden text-sm text-accent" role="alert"></p>
   <button type="submit" class="btn btn-primary mt-4 w-full sm:w-auto">שלחו ונחזור אליכם</button>
   <p class="form-success mt-3 hidden text-accent" role="status">תודה! קיבלנו את הפנייה ונחזור אליכם תוך יום עסקים.</p>

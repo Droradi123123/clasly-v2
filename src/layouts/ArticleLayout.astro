@@ -77,7 +77,7 @@ const ctaByOffer: Record<string, string> = {
           <p class="eyebrow">{ctaByOffer[d.relatedOffer]}</p>
           <p class="mt-2 text-sm text-muted">{offer.value}</p>
           <a href={whatsappUrl(`שלום, קראתי את "${d.title}" ואשמח לשמוע על ${offer.name} בנושא ${topic.name}.`)} target="_blank" rel="noopener" class="btn btn-primary mt-4 w-full" data-track="whatsapp_click" data-track-label={`article:${d.slug}`}>דברו איתנו בוואטסאפ</a>
-          <a href={d.relatedOffer} class="mt-2 block text-center text-sm text-accent underline underline-offset-2">{offerAnchor(d.relatedOffer, d.slug)}</a>
+          <a href={d.relatedOffer} class="mt-1 block py-3 text-center text-sm text-accent underline underline-offset-2">{offerAnchor(d.relatedOffer, d.slug)}</a>
         </div>
         <div class="card p-5 text-sm">
           <p class="font-bold">בנושא <a href={`/topics/${topic.slug}`} class="text-accent">{topic.name}</a></p>
