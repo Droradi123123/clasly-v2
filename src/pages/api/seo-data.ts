@@ -27,7 +27,10 @@ export const GET: APIRoute = async ({ url, request }) => {
   const at = url.searchParams.get('at');
   const atBound = at && DAY_RE.test(at) ? `${at}T23:59:59Z` : '9999-12-31';
   const days = Math.min(Math.max(Number(url.searchParams.get('days')) || 28, 1), 120);
-  const since = new Date(Date.now() - days * 86400000).toISOString();
+  // With ?at=, the event window ends on that day, so a past change can be compared before and after.
+  const until = at && DAY_RE.test(at) ? atBound : '9999-12-31';
+  const end = until === '9999-12-31' ? Date.now() : Date.parse(until);
+  const since = new Date(end - days * 86400000).toISOString();
 
   const snapshot = async (source: 'gsc' | 'ga4') => {
     const row: any = await database
@@ -42,10 +45,10 @@ export const GET: APIRoute = async ({ url, request }) => {
     snapshot('gsc'),
     snapshot('ga4'),
     all('SELECT created_at, source, error FROM analytics_snapshots WHERE error IS NOT NULL AND created_at >= ? ORDER BY id DESC LIMIT 10', since),
-    all('SELECT event, COUNT(*) AS n, COUNT(DISTINCT session_id) AS sessions FROM events WHERE created_at >= ? GROUP BY event ORDER BY n DESC', since),
-    all('SELECT event, page, COUNT(*) AS n FROM events WHERE created_at >= ? GROUP BY event, page ORDER BY n DESC LIMIT 300', since),
-    all('SELECT event, label, COUNT(*) AS n FROM events WHERE created_at >= ? GROUP BY event, label ORDER BY n DESC LIMIT 300', since),
-    all('SELECT substr(created_at, 1, 10) AS day, event, COUNT(*) AS n FROM events WHERE created_at >= ? GROUP BY day, event ORDER BY day', since),
+    all('SELECT event, COUNT(*) AS n, COUNT(DISTINCT session_id) AS sessions FROM events WHERE created_at >= ? AND created_at <= ? GROUP BY event ORDER BY n DESC', since, until),
+    all('SELECT event, page, COUNT(*) AS n FROM events WHERE created_at >= ? AND created_at <= ? GROUP BY event, page ORDER BY n DESC LIMIT 300', since, until),
+    all('SELECT event, label, COUNT(*) AS n FROM events WHERE created_at >= ? AND created_at <= ? GROUP BY event, label ORDER BY n DESC LIMIT 300', since, until),
+    all('SELECT substr(created_at, 1, 10) AS day, event, COUNT(*) AS n FROM events WHERE created_at >= ? AND created_at <= ? GROUP BY day, event ORDER BY day', since, until),
     all(
       `SELECT substr(created_at, 1, 10) AS day, source, page, audience_type, status, summary, utm_source, utm_medium, utm_campaign,
               CASE WHEN referrer LIKE 'http%' THEN substr(referrer, instr(referrer, '//') + 2) ELSE referrer END AS referrer
