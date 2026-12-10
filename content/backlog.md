@@ -115,6 +115,7 @@ Create a draft with `npm run new-article -- "ביטוי" --slug slug --hub hub -
 107. ~~Hooks ב-Claude Code: כללים שהסוכן לא יכול לעקוף~~ ✅ `/blog/claude-code-hooks`
 108. ~~Claude ב-Chrome: סוכן שעובד בדפדפן, הרשאות ושימוש בטוח~~ ✅ `/blog/claude-in-chrome-guide`
 109. ~~סדנת AI לתעשייה: מנהלה, פיתוח וניהול ייצור ביום אחד~~ ✅ `/blog/ai-workshop-for-manufacturing`
+110. ~~מחקר מעמיק ב-Claude: מתי Research עדיף על חיפוש רגיל~~ ✅ `/blog/claude-research-guide`
 
 ## n8n and agents
 41. איך בונים סוכן AI עם n8n לוואטסאפ
