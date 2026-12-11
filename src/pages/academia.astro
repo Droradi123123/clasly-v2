@@ -4,6 +4,7 @@ import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import LogoStrip from '@/components/LogoStrip.astro';
 import FAQ from '@/components/FAQ.astro';
 import CTA from '@/components/CTA.astro';
+import InlineCTA from '@/components/InlineCTA.astro';
 import RelatedArticles from '@/components/RelatedArticles.astro';
 import { breadcrumbSchema, faqSchema, serviceSchema } from '@/lib/seo';
 import { PROGRAM_NAMES } from '@/config/site';
@@ -93,6 +94,7 @@ const blocks = [
     <div class="mt-8 grid gap-5 md:grid-cols-3">
       {blocks.map((b) => <a href={b.href} class="card reveal p-6 hover:border-accent"><h3 class="h3">{b.title}</h3><p class="mt-2 text-muted">{b.text}</p><span class="mt-4 block font-bold text-accent">לפרטים ←</span></a>)}
     </div>
+    <InlineCTA class="mt-10 max-w-3xl" title="מנהלים תוכנית או פקולטה?" text="ספרו לנו על הקהל, הסמסטר והמטרה, ונחזור תוך יום עסקים עם הצעה לקורס, סדנה או הרצאה." whatsappMessage="שלום, אני ממוסד אקדמי ואשמח לשמוע על קורס או סדנת AI לתוכנית שלנו." trackLabel="academia-mid" />
   </div></section>
   <section class="border-t border-line py-14" aria-labelledby="staff-title"><div class="container-x">
     <p class="eyebrow">לסגל ולעובדי המוסד</p>

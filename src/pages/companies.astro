@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import FAQ from '@/components/FAQ.astro';
 import CTA from '@/components/CTA.astro';
+import InlineCTA from '@/components/InlineCTA.astro';
 import GuideLinks from '@/components/GuideLinks.astro';
 import ProofBlocks from '@/components/ProofBlocks.astro';
 import { breadcrumbSchema, faqSchema, serviceSchema } from '@/lib/seo';
@@ -56,6 +57,7 @@ const paths = [
   ]}>
     <p class="mt-8 text-muted">לפי סוג ההכשרה: <a class="text-accent underline underline-offset-2" href="/lectures">הרצאה על בינה מלאכותית</a> · <a class="text-accent underline underline-offset-2" href="/workshops">סדנת AI לארגונים</a> · <a class="text-accent underline underline-offset-2" href="/courses">קורס AI לעובדים</a> · <a class="text-accent underline underline-offset-2" href="/executive">ליווי AI למנהלים</a></p>
   </GuideLinks>
+  <div class="container-x py-10"><InlineCTA class="max-w-3xl" title="מחפשים הכשרה למחלקה מסוימת?" text="ספרו לנו איזה צוות ומה הוא עושה היום, ונחזור תוך יום עסקים עם הצעה להרצאה, סדנה או קורס." whatsappMessage="שלום, אני מחברה ואשמח לשמוע על הכשרת AI לצוות שלנו." trackLabel="companies-mid" /></div>
 
   <section class="border-t border-line py-20 md:py-24" aria-labelledby="beyond-title">
     <div class="container-x">

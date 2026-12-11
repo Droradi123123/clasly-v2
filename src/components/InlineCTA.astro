@@ -2,15 +2,16 @@
 import { whatsappUrl } from '@/config/site';
 /**
  * A short contact card inside long content. mobileOnly: shown below lg only (on desktop the sticky sidebar card does
- * this job). Place it right AFTER the .prose element: a tiny inline script then moves it to just before the second H2,
- * so a phone reader meets it after the first section. The script runs while parsing, so there is no layout jump;
+ * this job). Place it right AFTER the .prose element: a tiny inline script then moves it to just before an H2 of the
+ * prose (`at`: 0 = the first H2, right after the opening answer; 1 = the second), so a phone reader meets it early. The script runs while parsing, so there is no layout jump;
  * without JS the card simply stays after the article.
+ * intoProse: move it into the prose like that on every device (pages with no sidebar card, such as topic hubs).
  * The "leave details" link jumps to the page's CTA form (#contact-cta).
  */
-interface Props { title: string; text: string; whatsappMessage: string; trackLabel: string; mobileOnly?: boolean; class?: string }
-const { title, text, whatsappMessage, trackLabel, mobileOnly = false, class: cls = '' } = Astro.props;
+interface Props { title: string; text: string; whatsappMessage: string; trackLabel: string; mobileOnly?: boolean; at?: number; intoProse?: boolean; class?: string }
+const { title, text, whatsappMessage, trackLabel, mobileOnly = false, at = 1, intoProse = mobileOnly, class: cls = '' } = Astro.props;
 ---
-<aside class={`inline-cta card bg-accent-soft p-5 md:p-6 ${mobileOnly ? 'lg:hidden' : ''} ${cls}`} aria-label="יצירת קשר">
+<aside data-at={at} class={`inline-cta card bg-accent-soft p-5 md:p-6 ${mobileOnly ? 'lg:hidden' : ''} ${cls}`} aria-label="יצירת קשר">
   <p class="font-display text-xl font-bold leading-snug">{title}</p>
   <p class="mt-1 text-sm text-muted">{text}</p>
   <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">
@@ -18,4 +19,4 @@ const { title, text, whatsappMessage, trackLabel, mobileOnly = false, class: cls
     <a href="#contact-cta" class="btn btn-ghost" data-track="cta_click" data-track-label={`inline-form:${trackLabel}`}>או השאירו פרטים</a>
   </div>
 </aside>
-{mobileOnly && <script is:inline>(function(){var c=document.currentScript.previousElementSibling,p=c&&c.previousElementSibling;if(!p||!p.classList.contains('prose'))return;var h=p&&p.querySelectorAll(':scope > h2');if(h&&h.length>1)h[1].before(c);})();</script>}
+{intoProse && <script is:inline>(function(){var c=document.currentScript.previousElementSibling,p=c&&c.previousElementSibling;if(!p||!p.classList.contains('prose'))return;var a=+c.dataset.at||0,h=p.querySelectorAll(':scope > h2');if(h.length>a+1)h[a].before(c);})();</script>}

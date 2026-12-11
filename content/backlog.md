@@ -117,6 +117,8 @@ Create a draft with `npm run new-article -- "ביטוי" --slug slug --hub hub -
 109. ~~סדנת AI לתעשייה: מנהלה, פיתוח וניהול ייצור ביום אחד~~ ✅ `/blog/ai-workshop-for-manufacturing`
 110. ~~מחקר מעמיק ב-Claude: מתי Research עדיף על חיפוש רגיל~~ ✅ `/blog/claude-research-guide`
 111. ~~שיתוף Artifacts ב-Claude: לבנות כלי קטן ולשתף אותו עם הצוות~~ ✅ `/blog/claude-artifacts-sharing`
+112. ~~סוכני AI אוטונומיים: הגל השלישי, מ-Claude Duet ועד Muse~~ ✅ `/blog/autonomous-ai-agents`
+113. ~~Claude Duet: מה זה, מה הוא עושה ואיך מתחילים~~ ✅ `/blog/claude-duet-guide`
 
 ## n8n and agents
 41. איך בונים סוכן AI עם n8n לוואטסאפ
