@@ -9,6 +9,7 @@ import TopicLinks from '@/components/TopicLinks.astro';
 import HowItWorks from '@/components/HowItWorks.astro';
 import RelatedArticles from '@/components/RelatedArticles.astro';
 import CTA from '@/components/CTA.astro';
+import InlineCTA from '@/components/InlineCTA.astro';
 import FAQ from '@/components/FAQ.astro';
 import { OFFERS } from '@/config/site';
 import { serviceSchema, faqSchema } from '@/lib/seo';
@@ -64,6 +65,7 @@ const schema = [...OFFERS.map((o) => serviceSchema({ name: `${o.name} AI`, descr
   <WhyUs />
   <WhyNow />
   <OfferCards audienceLinks />
+  <div class="container-x pb-6"><InlineCTA class="max-w-3xl" title="לא בטוחים מה מתאים לכם?" text="ספרו לנו בכמה מילים מי הצוות ומה תקוע, ונחזור תוך יום עסקים עם כיוון ראשון." whatsappMessage="שלום, אשמח לעזרה בבחירה בין הרצאה, סדנה או קורס AI לארגון שלנו." trackLabel="home-mid" /></div>
   <TopicLinks />
   <HowItWorks title="איך עובדים איתנו" />
   <RelatedArticles title="מהבלוג: מדריכים מהשטח" slugs={['claude-code-for-non-developers', 'n8n-ai-agent', 'hours-saved-is-not-an-ai-strategy']} limit={3} moreHref="/blog" />

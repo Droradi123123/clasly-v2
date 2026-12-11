@@ -7,6 +7,7 @@ import CTA from '@/components/CTA.astro';
 import OfferCards from '@/components/OfferCards.astro';
 import RelatedArticles from '@/components/RelatedArticles.astro';
 import GuideLinks from '@/components/GuideLinks.astro';
+import InlineCTA from '@/components/InlineCTA.astro';
 import { programsFor } from '@/data/programs';
 import { TOPICS } from '@/config/site';
 import { breadcrumbSchema, faqSchema, serviceSchema, courseSchema } from '@/lib/seo';
@@ -18,6 +19,8 @@ const { data } = Astro.props;
 const programs = programsFor(data.slug);
 /** Short noun for the closing CTA title ("רוצים הרצאה לארגון שלכם?"); the H1s are full sentences. */
 const CTA_NOUN = { lectures: 'הרצאה', workshops: 'סדנה', courses: 'קורס', executive: 'ליווי AI למנהלים' } as const;
+/** The mid-page card after the sample syllabus (gender-agreed). */
+const MID_NOUN = { lectures: 'הרצאה כזו', workshops: 'סדנה כזו', courses: 'קורס כזה', executive: 'ליווי כזה' } as const;
 const crumbs = [{ name: 'דף הבית', path: '/' }, { name: data.h1.split(':')[0], path: data.path }];
 const schema: object[] = [
   breadcrumbSchema(crumbs),
@@ -72,6 +75,7 @@ const topics = TOPICS.filter((t) => data.relatedTopics.includes(t.slug));
           </article>
         ))}
       </div>
+      <InlineCTA class="mt-10 max-w-3xl" title={`רוצים ${MID_NOUN[data.slug]} לארגון שלכם?`} text="כל תוכנית מותאמת לצוות ולתהליכים שלכם. ספרו לנו מי הצוות ומה הוא צריך, ונחזור תוך יום עסקים." whatsappMessage={data.whatsappMessage} trackLabel={`offer-mid:${data.slug}`} />
     </div>
   </section>
 

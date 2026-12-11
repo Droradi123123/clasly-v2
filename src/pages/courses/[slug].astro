@@ -8,6 +8,7 @@ import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import LogoStrip from '@/components/LogoStrip.astro';
 import FAQ from '@/components/FAQ.astro';
 import CTA from '@/components/CTA.astro';
+import InlineCTA from '@/components/InlineCTA.astro';
 import RelatedArticles from '@/components/RelatedArticles.astro';
 import { COURSE_PAGES, type CoursePage } from '@/data/courses';
 import { TOPICS, whatsappUrl } from '@/config/site';
@@ -105,6 +106,7 @@ const updated = new Date(course.updatedAt).toLocaleDateString('he-IL', { year: '
         <p class="mt-6 text-sm text-muted">רוצים משהו קצר יותר? <a class="text-accent underline underline-offset-2" href="/workshops">סדנה של יום אחד</a>. רוצים לשלב כמה נושאים? <a class="text-accent underline underline-offset-2" href="/program">בונים תוכנית מותאמת</a>.</p>
       </div>
     </div>
+    <div class="container-x mt-10"><InlineCTA class="max-w-3xl" title={`רוצים ${course.name} לצוות או לתוכנית שלכם?`} text="ספרו לנו מי המשתתפים ומה הם עושים היום, ונחזור תוך יום עסקים עם סילבוס מותאם." whatsappMessage={course.whatsappMessage} trackLabel={`course-mid:${course.slug}`} /></div>
   </section>
 
   <LogoStrip audience="academia" title="מוסדות שלומדים עם RealAI" />

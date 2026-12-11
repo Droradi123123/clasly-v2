@@ -36,6 +36,10 @@ Each one gets an article or a glossary term page.
 17. ~~n8n ו-WhatsApp: בוט AI לעסק~~ ✅ `/blog/n8n-whatsapp-bot` (2026-11-20). Fallback pick: no open section D/E item or data gap; A2 still blocked (OpenAI sources).
 18. ~~אוטומציות AI לעסק קטן: 10 רעיונות שאפשר לבנות השבוע~~ ✅ `/blog/ai-automations-for-small-business` (2026-11-21). Fallback pick: no open section D/E item or data gap; section B (day divisible by 3) has only B41, already covered; A2 still blocked.
 19. ~~Vibe coding: מה זה, למי זה מתאים ואיפה זה נשבר~~ ✅ `/blog/what-is-vibe-coding` (2026-11-24). Fallback pick: no open D/E item or data gap; section B (day divisible by 3) has only B41, already covered; A2 still blocked.
+54. ~~סוכני AI אוטונומיים: הגל השלישי (Claude Duet, dots, Muse, Instinct)~~ ✅ `/blog/autonomous-ai-agents` (2026-12-11). Owner request.
+55. ~~Claude Duet: מה זה ואיך מתחילים~~ ✅ `/blog/claude-duet-guide` (2026-12-11). Owner request. Update when Duet reaches the EEA/UK or the Team rollout changes.
+56. OpenAI dots: מה זה ואיך מתחילים (source: openai.com/index/introducing-dots; check eligible markets for Israel before writing)
+57. סוכן AI אישי בארגון: מדיניות לסוכנים שעובדים ברקע (rules, approvals, which accounts to connect; link /lectures)
 
 ### AI by profession (long tail with clear intent)
 20. ~~AI לעורכי דין: שימושים, סיכונים וכללים~~ ✅ `/ai-for/lawyers`
