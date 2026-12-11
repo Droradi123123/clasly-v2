@@ -68,7 +68,7 @@ Each one gets an article or a glossary term page.
 43. ~~Hooks ב-Claude Code: כללים שהסוכן לא יכול לעקוף~~ ✅ `/blog/claude-code-hooks` (2026-12-07). Fallback pick: the search data had no unmapped gap.
 44. ~~Claude ב-Chrome: סוכן שעובד בדפדפן, הרשאות ושימוש בטוח~~ ✅ `/blog/claude-in-chrome-guide` (2026-12-08). Fallback pick: no new unmapped search gap. (sources: Claude Help Center "Get started with Claude in Chrome", "Use Claude in Chrome safely", "Claude in Chrome permissions guide"; added 2026-12-04)
 45. ~~Research ב-Claude: מתי להשתמש במחקר מעמיק ומתי בחיפוש רגיל~~ ✅ `/blog/claude-research-guide`
-46. שיתוף Artifacts ב-Claude: לבנות כלי קטן ולשתף אותו עם הצוות (source: Claude Help Center "Share artifacts"; check overlap with `/blog/what-is-claude` first)
+46. ~~שיתוף Artifacts ב-Claude: לבנות כלי קטן ולשתף אותו עם הצוות~~ ✅ `/blog/claude-artifacts-sharing`
 47. Claude Meetings: סיכום פגישות מתוך היומן, מה הוא שומר ואיך מנהלים אותו (source: Claude Help Center "Use Claude Meetings"; link with `/blog/ai-document-meeting-summary`)
 48. ניהול Skills בארגון: איך מפיצים Skills לכל הצוות (source: Claude Help Center "Provision and manage skills for your organization"; link with the Claude Skills page)
 49. מגבלות שימוש ב-Claude: למה נגמרות ההודעות ואיך עובדים חכם יותר (source: Claude Help Center "Usage limit best practices"; added 2026-12-06)
