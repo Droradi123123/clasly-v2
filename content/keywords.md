@@ -38,7 +38,7 @@ Each one gets an article or a glossary term page.
 19. ~~Vibe coding: מה זה, למי זה מתאים ואיפה זה נשבר~~ ✅ `/blog/what-is-vibe-coding` (2026-11-24). Fallback pick: no open D/E item or data gap; section B (day divisible by 3) has only B41, already covered; A2 still blocked.
 54. ~~סוכני AI אוטונומיים: הגל השלישי (Claude Duet, dots, Muse, Instinct)~~ ✅ `/blog/autonomous-ai-agents` (2026-12-11). Owner request.
 55. ~~Claude Duet: מה זה ואיך מתחילים~~ ✅ `/blog/claude-duet-guide` (2026-12-11). Owner request. Update when Duet reaches the EEA/UK or the Team rollout changes.
-56. OpenAI dots: מה זה ואיך מתחילים (source: openai.com/index/introducing-dots; check eligible markets for Israel before writing)
+56. ~~OpenAI dots: מה זה ואיך מתחילים~~ ✅ `/blog/openai-dots-guide` (2026-12-12). Fallback pick: no search data (D1 not connected) and section B had no open item.
 57. סוכן AI אישי בארגון: מדיניות לסוכנים שעובדים ברקע (rules, approvals, which accounts to connect; link /lectures)
 
 ### AI by profession (long tail with clear intent)
