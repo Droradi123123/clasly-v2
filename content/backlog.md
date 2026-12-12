@@ -119,6 +119,7 @@ Create a draft with `npm run new-article -- "ביטוי" --slug slug --hub hub -
 111. ~~שיתוף Artifacts ב-Claude: לבנות כלי קטן ולשתף אותו עם הצוות~~ ✅ `/blog/claude-artifacts-sharing`
 112. ~~סוכני AI אוטונומיים: הגל השלישי, מ-Claude Duet ועד Muse~~ ✅ `/blog/autonomous-ai-agents`
 113. ~~Claude Duet: מה זה, מה הוא עושה ואיך מתחילים~~ ✅ `/blog/claude-duet-guide`
+114. ~~OpenAI dots: מה זה, מה הוא עושה ואיך מתחילים~~ ✅ `/blog/openai-dots-guide`
 
 ## n8n and agents
 41. איך בונים סוכן AI עם n8n לוואטסאפ
