@@ -120,6 +120,7 @@ Create a draft with `npm run new-article -- "ביטוי" --slug slug --hub hub -
 112. ~~סוכני AI אוטונומיים: הגל השלישי, מ-Claude Duet ועד Muse~~ ✅ `/blog/autonomous-ai-agents`
 113. ~~Claude Duet: מה זה, מה הוא עושה ואיך מתחילים~~ ✅ `/blog/claude-duet-guide`
 114. ~~OpenAI dots: מה זה, מה הוא עושה ואיך מתחילים~~ ✅ `/blog/openai-dots-guide`
+115. ~~מדיניות לסוכני AI אישיים בארגון: תבנית ל-Duet ול-dots~~ ✅ `/blog/personal-ai-agents-policy`
 
 ## n8n and agents
 41. איך בונים סוכן AI עם n8n לוואטסאפ

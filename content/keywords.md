@@ -39,7 +39,7 @@ Each one gets an article or a glossary term page.
 54. ~~סוכני AI אוטונומיים: הגל השלישי (Claude Duet, dots, Muse, Instinct)~~ ✅ `/blog/autonomous-ai-agents` (2026-12-11). Owner request.
 55. ~~Claude Duet: מה זה ואיך מתחילים~~ ✅ `/blog/claude-duet-guide` (2026-12-11). Owner request. Update when Duet reaches the EEA/UK or the Team rollout changes.
 56. ~~OpenAI dots: מה זה ואיך מתחילים~~ ✅ `/blog/openai-dots-guide` (2026-12-12). Fallback pick: no search data (D1 not connected) and section B had no open item.
-57. סוכן AI אישי בארגון: מדיניות לסוכנים שעובדים ברקע (rules, approvals, which accounts to connect; link /lectures)
+57. ~~סוכן AI אישי בארגון: מדיניות לסוכנים שעובדים ברקע~~ ✅ `/blog/personal-ai-agents-policy` (2026-12-13). Fallback pick: no search data (D1 not connected).
 
 ### AI by profession (long tail with clear intent)
 20. ~~AI לעורכי דין: שימושים, סיכונים וכללים~~ ✅ `/ai-for/lawyers`
