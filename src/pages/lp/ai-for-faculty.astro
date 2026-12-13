@@ -1,0 +1,171 @@
+---
+/**
+ * Paid-search landing page for the faculty cluster ("קורס בינה מלאכותית לסגל אקדמי" and close variants).
+ * noindex on purpose: the organic page for these queries is /blog/ai-course-for-faculty, and a second
+ * indexable page would split the ranking again. Not listed in the sitemap or in site navigation.
+ * Every offer fact here comes from src/data/offers.ts; logos come from LOGOS in src/config/site.ts.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Wordmark from '@/components/Wordmark.astro';
+import LeadForm from '@/components/LeadForm.astro';
+import { LOGOS, PROOF_POINTS, PHONE_DISPLAY, PHONE_E164, whatsappUrl } from '@/config/site';
+
+const path = '/lp/ai-for-faculty';
+const title = 'קורס בינה מלאכותית לסגל אקדמי: סדנאות והדרכות';
+const description = 'קורס, סדנה או הדרכה בבינה מלאכותית לסגל אקדמי: כל מרצה עובד על הסילבוס, המטלה והמחקר שלו. פרונטלי במוסד או ב-Zoom.';
+const wa = whatsappUrl('שלום, אני ממוסד אקדמי ואשמח לשמוע על קורס או סדנת AI לסגל שלנו.');
+const academic = LOGOS.filter((l) => l.audience === 'academia' && !l.placeholder);
+
+const formats = [
+  { name: 'הרצאה לסגל', facts: ['45, 60 או 90 דקות, כולל שאלות', 'מ-15 משתתפים ועד אולם מלא', 'פרונטלי או ב-Zoom'], fit: 'פתיחת שנה, יום עיון או כנס פקולטה' },
+  { name: 'סדנה לסגל', facts: ['חצי יום (4 שעות) או יום מלא (7 שעות)', '8 עד 25 משתתפים, כדי שכולם יבנו', 'פרונטלי במוסד, או ב-Zoom עם חדרי עבודה'], fit: 'יום אחד שמסתיים בתוצר לכל מרצה', highlight: true },
+  { name: 'קורס לסגל', facts: ['4 עד 12 מפגשים של 2 עד 3 שעות', '10 עד 30 משתתפים', 'פרונטלי, Zoom או משולב, סמסטריאלי או מרוכז'], fit: 'ליווי לאורך סמסטר עם משימות בין המפגשים' },
+];
+const outcomes = [
+  { bring: 'סילבוס של קורס אחד שהוא מלמד', leave: 'סילבוס מעודכן, עם הנחיות לשימוש ב-AI' },
+  { bring: 'מטלה קיימת אחת', leave: 'מטלה שעוצבה מחדש, עם מחוון' },
+  { bring: 'שאלת מחקר או קובץ נתונים', leave: 'שגרת סקירת ספרות או ניתוח ראשון שרץ' },
+  { bring: 'חשבון בכלי שהמוסד מאשר', leave: 'פרויקט קבוע לכל קורס, עם החומרים' },
+];
+const steps = [
+  'שיחת היכרות של 30 דקות: קהל, יעדים ומסגרת שעות.',
+  'תוך שבוע: הצעה עם סילבוס מותאם ולוח זמנים.',
+  'הכנה: חשבונות בכלים ותיאום לוגיסטי.',
+  'העברת ההכשרה, ודוח סיכום עם מדדים.',
+];
+const faq = [
+  { q: 'כמה זה עולה?', a: 'המחיר תלוי בפורמט, במספר המפגשים ובגודל הקבוצה. אחרי שיחה קצרה נשלח הצעה מסודרת.' },
+  { q: 'צריך רקע טכני?', a: 'לא. הסדנאות לסגל בנויות למרצים וחוקרים בלי רקע בתכנות, וכל אחד עובד על החומרים שלו.' },
+  { q: 'באיזה כלי עובדים?', a: 'בכלי שהמוסד כבר אישר לסגל: ChatGPT, Claude או אחר. את החשבונות אנחנו עוזרים להקים מראש.' },
+  { q: 'אפשר מסלול נפרד למרצים, לחוקרים ולעובדי מנהלה?', a: 'כן. כל קהל משתמש ב-AI אחרת, ולכן לכל אחד יש מסלול משלו, עם תרגול על העבודה שלו.' },
+];
+---
+<BaseLayout title={title} description={description} path={path} noindex hideHeader>
+  <header class="sticky top-0 z-40 border-b-2 border-ink bg-elev">
+    <div class="container-x flex h-16 items-center justify-between gap-3">
+      <Wordmark />
+      <div class="flex items-center gap-2">
+        <span class="hidden sm:block"><a href={`tel:${PHONE_E164}`} class="btn-outline" dir="ltr" data-track="phone_click" data-track-label="lp-faculty-header">{PHONE_DISPLAY}</a></span>
+        <a href={wa} target="_blank" rel="noopener" class="btn btn-primary" data-track="whatsapp_click" data-track-label="lp-faculty-header">וואטסאפ</a>
+      </div>
+    </div>
+  </header>
+
+  <div>
+    <section class="hero border-b-2 border-ink">
+      <div class="container-x grid gap-10 py-10 md:grid-cols-12 md:items-start md:py-16">
+        <div class="md:col-span-7">
+          <p class="eyebrow">לסגל אקדמי באוניברסיטאות ובמכללות</p>
+          <h1 class="h1 mt-4">קורס בינה מלאכותית לסגל אקדמי</h1>
+          <p class="lead mt-5 !text-ink">סדנה, קורס או הדרכה שבה כל מרצה עובד על הסילבוס, המטלה והמחקר שלו. בסוף כל אחד יוצא עם תוצר שנכנס לשימוש כבר בסמסטר הבא.</p>
+          <ul class="mt-6 space-y-2 font-medium">
+            <li class="flex gap-2"><span aria-hidden="true">✓</span>מעבירים אנשים שמטמיעים AI בחברות טכנולוגיה מובילות</li>
+            <li class="flex gap-2"><span aria-hidden="true">✓</span>מסלול נפרד למרצים, לחוקרים ולעובדי מנהלה</li>
+            <li class="flex gap-2"><span aria-hidden="true">✓</span>פרונטלי במוסד או ב-Zoom, בעברית</li>
+          </ul>
+        </div>
+        <div id="form" class="md:col-span-5">
+          <p class="mb-3 font-display text-xl font-extrabold">השאירו פרטים ונחזור תוך יום עסקים</p>
+          <LeadForm audienceType="academia" topic="lp-faculty" compact placeholder="לדוגמה: סדנה לסגל של פקולטה, כ-20 מרצים, בסמסטר הבא" />
+        </div>
+      </div>
+    </section>
+
+    {academic.length > 0 && (
+      <section class="py-12" aria-labelledby="logos-title">
+        <div class="container-x">
+          <h2 id="logos-title" class="text-center font-display text-xl font-extrabold">מוסדות אקדמיים שלומדים איתנו</h2>
+          <ul class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6" role="list">
+            {academic.map((l) => (
+              <li class="card flex h-24 items-center justify-center p-4">
+                <img src={l.file} alt={`לוגו ${l.name}`} width={l.width} height={l.height} class="max-h-14 w-auto object-contain" loading="eager" decoding="async" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    <section class="border-t-2 border-ink py-14 md:py-20" aria-labelledby="exp-title">
+      <div class="container-x">
+        <p class="eyebrow">הניסיון שלנו</p>
+        <h2 id="exp-title" class="h2 mt-3 max-w-3xl">את מה שאנחנו מלמדים, עשינו קודם בעצמנו</h2>
+        <div class="mt-10 grid gap-5 md:grid-cols-3">
+          {PROOF_POINTS.map((p) => (
+            <article class="card p-6">
+              <h3 class="h3">{p.title}</h3>
+              <p class="mt-3 text-muted">{p.text}</p>
+            </article>
+          ))}
+        </div>
+        <p class="lead mt-8 max-w-3xl">אנחנו גם מראיינים ומגייסים לחברות טכנולוגיה, ובכל ראיון שואלים איך המועמד עובד עם AI. לכן אנחנו יודעים מה סטודנט צריך לדעת, ואיך מרצה בונה מטלה שמכינה אותו לזה.</p>
+      </div>
+    </section>
+
+    <section class="border-t-2 border-ink bg-elev py-14 md:py-20" aria-labelledby="out-title">
+      <div class="container-x">
+        <h2 id="out-title" class="h2 max-w-3xl">מה כל מרצה מביא, ומה הוא יוצא איתו</h2>
+        <div class="mt-8 overflow-hidden rounded-2xl border-2 border-ink">
+          <table class="w-full text-start">
+            <thead class="bg-accent-soft"><tr><th class="p-4 text-start">מביא</th><th class="p-4 text-start">יוצא עם</th></tr></thead>
+            <tbody>
+              {outcomes.map((o) => <tr class="border-t-2 border-ink"><td class="p-4">{o.bring}</td><td class="p-4 font-bold">{o.leave}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-t-2 border-ink py-14 md:py-20" aria-labelledby="fmt-title">
+      <div class="container-x">
+        <h2 id="fmt-title" class="h2">שלושה פורמטים, לפי מה שהמוסד צריך</h2>
+        <div class="mt-10 grid gap-5 md:grid-cols-3">
+          {formats.map((f) => (
+            <article class={`card p-6 ${f.highlight ? '!bg-accent-soft shadow-hard' : ''}`}>
+              <h3 class="h3">{f.name}</h3>
+              <p class="mt-2 font-medium">{f.fit}</p>
+              <ul class="mt-4 space-y-2 text-muted">
+                {f.facts.map((x) => <li class="flex gap-2"><span aria-hidden="true">•</span>{x}</li>)}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="border-t-2 border-ink bg-elev py-14 md:py-20" aria-labelledby="how-title">
+      <div class="container-x grid gap-10 md:grid-cols-2">
+        <div>
+          <h2 id="how-title" class="h2">איך מתחילים</h2>
+          <ol class="mt-6 space-y-4">
+            {steps.map((s, i) => <li class="flex gap-4"><span class="num-badge shrink-0">{i + 1}</span><span class="pt-1">{s}</span></li>)}
+          </ol>
+        </div>
+        <div>
+          <h2 class="h2">שאלות נפוצות</h2>
+          <dl class="mt-6 space-y-5">
+            {faq.map((f) => <div><dt class="font-bold">{f.q}</dt><dd class="mt-1 text-muted">{f.a}</dd></div>)}
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact-cta" class="border-t-2 border-ink bg-pop py-14 md:py-20" aria-labelledby="cta-title">
+      <div class="container-x max-w-3xl text-center">
+        <h2 id="cta-title" class="h2">בואו נבנה הכשרת AI לסגל שלכם</h2>
+        <p class="lead mt-4 !text-ink">שיחה של 30 דקות, ואחריה הצעה עם סילבוס ולוח זמנים. בלי התחייבות.</p>
+        <div class="mt-8 flex flex-wrap justify-center gap-3">
+          <a href={wa} target="_blank" rel="noopener" class="btn btn-primary" data-track="whatsapp_click" data-track-label="lp-faculty-footer">שלחו וואטסאפ</a>
+          <a href={`tel:${PHONE_E164}`} class="btn btn-outline min-h-12" data-track="phone_click" data-track-label="lp-faculty-footer">התקשרו: <span dir="ltr">{PHONE_DISPLAY}</span></a>
+          <a href="#form" class="btn btn-outline min-h-12" data-track="cta_click" data-track-label="lp-faculty-form">השאירו פרטים</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t-2 border-ink bg-elev p-2 md:hidden">
+    <a href={wa} target="_blank" rel="noopener" class="btn btn-primary justify-center" data-track="whatsapp_click" data-track-label="lp-faculty-sticky">וואטסאפ</a>
+    <a href={`tel:${PHONE_E164}`} class="btn btn-outline justify-center" data-track="phone_click" data-track-label="lp-faculty-sticky">התקשרו</a>
+  </div>
+  <div class="h-16 md:hidden" aria-hidden="true"></div>
+</BaseLayout>
