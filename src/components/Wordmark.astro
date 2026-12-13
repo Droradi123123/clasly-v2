@@ -5,4 +5,4 @@ interface Props { class?: string }
 const { class: cls = '' } = Astro.props;
 const m = BRAND_NAME.match(/^(.*?)(AI)$/);
 ---
-<span dir="ltr" class={`font-display whitespace-nowrap leading-none ${cls}`}>{m ? <>{m[1]}<span class="text-accent">{m[2]}</span></> : BRAND_NAME}</span>
+<span dir="ltr" class={`font-display whitespace-nowrap leading-none ${cls}`}>{m ? <>{m[1]}<span class="ms-1 inline-block -rotate-6 rounded-lg border-2 border-ink bg-pop px-1.5 py-0.5 text-[.8em] text-ink shadow-hard-sm">{m[2]}</span></> : BRAND_NAME}</span>

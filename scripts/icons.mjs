@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Brand icons: "R" in Secular One with a blue dot, on white. The glyph is converted to a path
+ * Brand icons: "R" in Secular One with an ink dot, on the brand yellow. The glyph is converted to a path
  * so favicon.svg needs no font, and the PNG sizes are rendered from the same SVG with sharp.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -11,7 +11,7 @@ import opentype from 'opentype.js';
 import sharp from 'sharp';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const PAPER = '#ffffff', INK = '#141414', ACCENT = '#1f3fd1';
+const PAPER = '#ffd23f', INK = '#15131d', ACCENT = '#15131d';
 
 // WOFF (zlib tables) -> TTF buffer, same approach as og.mjs.
 function woffToTtf(buf) {

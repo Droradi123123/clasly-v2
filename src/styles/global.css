@@ -1,29 +1,34 @@
 @import "tailwindcss";
-@import "@fontsource/frank-ruhl-libre/500.css";
-@import "@fontsource/frank-ruhl-libre/700.css";
-@import "@fontsource/frank-ruhl-libre/900.css";
+@import "@fontsource-variable/rubik";
 @import "@fontsource-variable/heebo";
 
 /*
- * Design system: editorial broadsheet (adapted from the WIRED system in nexu-io/open-design).
- * Paper-white page, near-black ink, one ink-blue accent used sparingly. Frank Ruhl Libre (a Hebrew newspaper serif)
- * carries the headlines; Heebo is for reading and clicking. Square corners, hairline and 2px black rules, black ribbons
- * as section labels, an inverted footer. No pastel pills, no gradients, no soft shadows.
+ * Design system: ink outlines, hard offset shadows, one sunny accent (the same visual language as our SEOAEO product).
+ * Light grey paper, white cards with a 2px ink outline and rounded corners, a hard 4px ink shadow on what should lift.
+ * Yellow ("pop") is reserved for the primary action, the hero band and one highlight per screen; text stays ink.
+ * Rubik (heavy, geometric, full Hebrew) carries the headlines; Heebo is for reading and clicking.
  */
 :root {
-  --paper: #ffffff;
-  --paper-2: #f3f3f0;
+  --paper: #f3f4f6;
+  --paper-2: #ffffff;
   --paper-field: #ffffff;
-  --ink: #111111;
-  --ink-2: #595955;
-  --rule: #d6d6d1;
-  --rule-strong: #111111;
-  --accent: #1f3fd1;
-  --accent-strong: #1733ad;
-  --accent-ink: #ffffff;
-  --accent-soft: #f3f3f0;
-  --accent-soft-strong: #c9d3fa;
-  --ring: #1f3fd1;
+  --ink: #15131d;
+  --ink-2: #595766;
+  --rule: #e2e2e9;
+  --rule-strong: #15131d;
+  /* "accent" is the text-safe emphasis colour (ink); "pop" is the bright fill. */
+  --accent: #15131d;
+  --accent-strong: #000000;
+  --accent-ink: #15131d;
+  --accent-soft: #fff4c2;
+  --accent-soft-strong: #ffd23f;
+  --pop: #ffd23f;
+  --pop-deep: #f5bd00;
+  --ring: #15131d;
+  --radius: 1rem;
+  --radius-sm: .75rem;
+  --shadow-hard: 4px 4px 0 0 var(--ink);
+  --shadow-hard-sm: 2px 2px 0 0 var(--ink);
   color-scheme: light;
 }
 
@@ -39,8 +44,13 @@
   --color-accent-strong: var(--accent-strong);
   --color-accent-ink: var(--accent-ink);
   --color-accent-soft: var(--accent-soft);
+  --color-pop: var(--pop);
+  --color-pop-deep: var(--pop-deep);
+  --color-card: var(--paper-field);
+  --shadow-hard: 4px 4px 0 0 var(--ink);
+  --shadow-hard-sm: 2px 2px 0 0 var(--ink);
   --font-sans: "Heebo Variable", "Heebo", "Segoe UI", Arial, sans-serif;
-  --font-display: "Frank Ruhl Libre", "David", "Times New Roman", serif;
+  --font-display: "Rubik Variable", "Rubik", "Heebo Variable", "Segoe UI", Arial, sans-serif;
 }
 
 html {
@@ -50,65 +60,75 @@ html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
-body { position: relative; min-height: 100dvh; font-size: 1.0625rem; line-height: 1.7; text-rendering: optimizeLegibility; overflow-x: clip; }
-::selection { background: var(--ink); color: var(--paper); }
+body { position: relative; min-height: 100dvh; font-size: 1.0625rem; line-height: 1.7; text-rendering: optimizeLegibility; overflow-x: clip; background: var(--paper); }
+::selection { background: var(--pop); color: var(--ink); }
 
 :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
 
-/* Square corners everywhere: the one rule that does the most to make this read as a publication, not a template. */
-[class*="rounded"]:not(.rounded-full) { border-radius: 0 !important; }
+/* Small fixed radii in old markup follow the system's corner sizes. */
+.rounded-\[3px\], .rounded-\[4px\] { border-radius: var(--radius-sm) !important; }
 
 .container-x { width: 100%; max-width: 78rem; margin-inline: auto; padding-inline: 1.25rem; }
 @media (min-width: 640px) { .container-x { padding-inline: 2rem; } }
 
-/* ---------- Type: serif shouts, sans reads ---------- */
-.font-display, .display, .h1, .h2, .h3 { font-family: var(--font-display); font-weight: 900; letter-spacing: -0.01em; }
-.display { font-size: clamp(3rem, 7.6vw, 6.25rem); line-height: 0.98; }
-.h1 { font-size: clamp(2.4rem, 5.2vw, 3.9rem); line-height: 1.02; }
-.h2 { font-size: clamp(1.9rem, 3.8vw, 3rem); line-height: 1.06; }
-.h3 { font-size: 1.55rem; line-height: 1.18; font-weight: 700; }
-.lead { font-size: clamp(1.1rem, 1.8vw, 1.28rem); line-height: 1.6; color: var(--ink-2); }
-/* Kicker: a black ribbon with white type, the section label of the broadsheet. */
-.eyebrow { display: inline-block; padding: .28rem .7rem .3rem; background: var(--ink); color: var(--paper); font-family: var(--font-sans); font-size: .8rem; font-weight: 800; line-height: 1.2; letter-spacing: .04em; }
+/* ---------- Type: heavy grotesque shouts, sans reads ---------- */
+.font-display, .display, .h1, .h2, .h3 { font-family: var(--font-display); font-weight: 800; letter-spacing: -0.02em; }
+.display { font-size: clamp(2.9rem, 7vw, 5.6rem); line-height: 1.02; }
+.h1 { font-size: clamp(2.3rem, 5vw, 3.7rem); line-height: 1.06; }
+.h2 { font-size: clamp(1.85rem, 3.6vw, 2.8rem); line-height: 1.1; }
+.h3 { font-size: 1.5rem; line-height: 1.2; font-weight: 800; }
+.lead { font-size: clamp(1.1rem, 1.8vw, 1.25rem); line-height: 1.6; color: var(--ink-2); }
+/* Kicker: an outlined pill. */
+.eyebrow { display: inline-block; padding: .25rem .8rem; background: var(--paper-field); color: var(--ink); border: 2px solid var(--ink); border-radius: 999px; font-family: var(--font-sans); font-size: .8rem; font-weight: 800; line-height: 1.3; }
 .text-balance { text-wrap: balance; }
+/* One highlighted word or mark per screen: a yellow marker behind ink text. */
+.pop-mark { background: linear-gradient(transparent 58%, var(--pop) 58%, var(--pop) 92%, transparent 92%); padding-inline: .08em; }
 
-/* ---------- Buttons: black block, inverted on hover; a text link with a rule ---------- */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3rem; padding: .7rem 1.5rem; border-radius: 0; font-weight: 800; line-height: 1.3; text-align: center; text-decoration: none; transition: background .15s ease, color .15s ease, border-color .15s ease; }
-.btn-primary { background: var(--ink); color: var(--paper); border: 2px solid var(--ink); }
-.btn-primary:hover { background: var(--paper); color: var(--ink); }
-.btn-primary:active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+/* ---------- Buttons: yellow block on a hard shadow that presses in ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 3rem; padding: .7rem 1.5rem; border-radius: var(--radius-sm); font-weight: 800; line-height: 1.3; text-align: center; text-decoration: none; transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease, color 120ms ease; }
+.btn-primary { background: var(--pop); color: var(--ink); border: 2px solid var(--ink); box-shadow: var(--shadow-hard-sm); }
+.btn-primary:hover { background: var(--pop-deep); }
+.btn-primary:active, .btn-outline:active { transform: translate(2px, 2px); box-shadow: 0 0 0 0 var(--ink); }
 .btn-ghost { padding-inline: .1rem; border-bottom: 2px solid var(--ink); border-radius: 0; min-height: 2.5rem; color: var(--ink); }
-.btn-ghost:hover { color: var(--accent); border-color: var(--accent); }
+.btn-ghost:hover { background: var(--accent-soft); }
 .btn-ghost::after { content: "←"; font-weight: 400; transition: transform .15s ease; }
 .btn-ghost:hover::after { transform: translateX(-3px); }
 
-/* ---------- Surfaces: rules, never cards ---------- */
-.card { background: transparent; border: 1px solid var(--rule); border-radius: 0; }
-.card-solid { background: var(--paper); }
-.btn-outline { display: inline-flex; align-items: center; min-height: 2.5rem; padding: .45rem 1.1rem; border-radius: 0; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); font-weight: 800; transition: background .15s, color .15s; }
-.btn-outline:hover { background: var(--ink); color: var(--paper); }
-.glow-card { background: transparent; border: 1px solid var(--rule); border-radius: 0; transition: border-color .15s ease; }
-a.glow-card:hover { border-color: var(--ink); }
-.rule-top { border-top: 2px solid var(--rule-strong); padding-top: 1.1rem; }
-.pill { display: inline-flex; align-items: center; gap: .5rem; padding: .35rem .8rem; border: 1px solid var(--ink); border-radius: 0; font-size: .9rem; color: var(--ink); }
-.hero { border-bottom: 2px solid var(--ink); }
+/* ---------- Surfaces: white cards with an ink outline ---------- */
+.card { background: var(--paper-field); border: 2px solid var(--ink); border-radius: var(--radius); }
+.card-solid { background: var(--paper-field); }
+.card-lift { box-shadow: var(--shadow-hard); }
+.btn-outline { display: inline-flex; align-items: center; min-height: 2.5rem; padding: .45rem 1.1rem; border-radius: var(--radius-sm); border: 2px solid var(--ink); background: var(--paper-field); color: var(--ink); font-weight: 800; box-shadow: var(--shadow-hard-sm); transition: transform 120ms ease, box-shadow 120ms ease, background-color 120ms ease; }
+.btn-outline:hover { background: var(--accent-soft); }
+.glow-card { background: var(--paper-field); border: 2px solid var(--ink); border-radius: var(--radius); transition: transform 150ms ease, box-shadow 150ms ease; }
+a.glow-card:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-hard); }
+/* Offer and step cards: what used to be a ruled column is now a card. */
+.rule-top { background: var(--paper-field); border: 2px solid var(--ink); border-radius: var(--radius); padding: 1.5rem; transition: transform 150ms ease, box-shadow 150ms ease; }
+.rule-top:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-hard); }
+.pill { display: inline-flex; align-items: center; gap: .5rem; padding: .35rem .85rem; border: 2px solid var(--ink); border-radius: 999px; background: var(--paper-field); font-size: .9rem; font-weight: 700; color: var(--ink); }
+.hero { background: var(--pop); border-bottom: 2px solid var(--ink); }
+.hero .lead { color: var(--ink); }
+/* On a yellow surface the primary action turns ink, so it never disappears into the band. */
+.hero .btn-primary, .bg-pop > .container-x .btn-primary:not(.lead-form .btn-primary) { background: var(--ink); color: #ffffff; }
+.hero .btn-primary:hover, .bg-pop > .container-x .btn-primary:not(.lead-form .btn-primary):hover { background: #2c2938; }
 .hero-glow { display: none; }
+/* A tilted white card on the hero, like a sample report. */
+.hero-card { background: var(--paper-field); border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: var(--shadow-hard); transform: rotate(2deg); }
 
-/* Footer: the only inverted region on the page. */
-.footer-ink { background: var(--ink); color: var(--paper); --accent: #9db0f5; --ink-2: #b4b4ae; --rule: #3a3a38; }
+/* Footer: the inverted region on the page. */
+body:has(#contact-cta) .footer-ink { margin-top: 0; }
+.footer-ink { background: var(--ink); color: #ffffff; border-top: 2px solid var(--ink); --accent: var(--pop); --ink-2: #b9b7c4; --rule: #34313f; }
 
-/* Audience line: plain links separated by slashes, the current page underlined in red. */
-.audience-list { display: flex; flex-wrap: wrap; gap: .35rem .75rem; font-size: .95rem; color: var(--ink-2); }
-.audience-list li + li::before { content: "·"; margin-inline-end: .75rem; color: var(--ink-2); }
-.audience-list a { color: inherit; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: .3em; text-decoration-thickness: 2px; transition: color .15s, text-decoration-color .15s; }
-.audience-list a:hover, .audience-list a[aria-current="page"] { color: var(--ink); text-decoration-color: var(--accent); }
+/* Audience line: outlined pills; the current page filled. */
+.audience-list { display: flex; flex-wrap: wrap; gap: .5rem; font-size: .9rem; }
+.audience-list a { display: inline-block; padding: .25rem .85rem; border: 2px solid var(--ink); border-radius: 999px; background: var(--paper-field); color: var(--ink); font-weight: 700; transition: background-color .15s; }
+.audience-list a:hover, .audience-list a[aria-current="page"] { background: var(--ink); color: #ffffff; }
 
-/* Hero credentials: a ruled list, not badges. */
-.cred { display: flex; align-items: baseline; gap: .7rem; padding: .7rem 0; border-top: 1px solid var(--rule); font-weight: 700; font-size: 1.05rem; line-height: 1.35; }
-.cred-ico { display: inline-flex; align-items: center; justify-content: center; width: 1.25rem; height: 1.25rem; flex-shrink: 0; background: var(--ink); color: var(--paper); transform: translateY(.15rem); }
-/* Key sentence: set off by a thick rule, not a highlighter. */
+/* Hero credentials: a list with ink check badges. */
+.cred { display: flex; align-items: baseline; gap: .7rem; padding: .55rem 0; font-weight: 700; font-size: 1.05rem; line-height: 1.35; }
+.cred-ico { display: inline-flex; align-items: center; justify-content: center; width: 1.35rem; height: 1.35rem; flex-shrink: 0; background: var(--ink); color: var(--pop); border-radius: 999px; transform: translateY(.18rem); }
 mark.hl { background: none; color: inherit; padding: 0; }
-.num-badge { display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; border-radius: 0; background: var(--ink); color: var(--paper); font-family: var(--font-display); font-weight: 900; font-size: 1.15rem; }
+.num-badge { display: inline-flex; align-items: center; justify-content: center; width: 2.4rem; height: 2.4rem; border-radius: 999px; background: var(--pop); color: var(--ink); border: 2px solid var(--ink); font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; }
 
 /* Gentle reveal on scroll; respects reduced motion. */
 html.js .reveal { opacity: 0; transform: translateY(10px); transition: opacity .6s ease, transform .6s ease; }
@@ -155,35 +175,37 @@ html.js .reveal.in { opacity: 1; transform: none; }
 /* ---------- Prose for MDX articles (RTL aware) ---------- */
 .prose { max-width: 68ch; font-size: 1.125rem; line-height: 1.75; }
 .prose > * + * { margin-top: 1.1em; }
-.prose h2 { font-family: var(--font-display); font-size: 2rem; font-weight: 900; margin-top: 2.2em; padding-top: .6em; border-top: 2px solid var(--ink); line-height: 1.15; }
-.prose h3 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; margin-top: 1.8em; line-height: 1.3; }
+.prose h2 { font-family: var(--font-display); font-size: 1.95rem; font-weight: 800; letter-spacing: -0.02em; margin-top: 2.2em; line-height: 1.18; }
+.prose h3 { font-family: var(--font-display); font-size: 1.35rem; font-weight: 700; margin-top: 1.8em; line-height: 1.3; }
 .prose p { color: var(--ink); }
-.prose a:not(.btn) { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.prose a:not(.btn):hover { color: var(--accent); }
+.prose a:not(.btn) { color: var(--ink); text-decoration: underline; text-decoration-color: var(--ink); text-decoration-thickness: 2px; text-underline-offset: 4px; transition: background-color .15s; }
+.prose a:not(.btn):hover { background: var(--pop); }
 .prose ul, .prose ol { padding-inline-start: 1.4em; }
 .prose ul { list-style: disc; } .prose ol { list-style: decimal; }
 .prose li + li { margin-top: .35em; }
-.prose blockquote { border-inline-start: 3px solid var(--ink); font-family: var(--font-display); padding-inline-start: 1em; color: var(--ink-2); font-size: 1.05em; }
-.prose code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; background: var(--paper-2); padding: .1em .35em; border-radius: 3px; direction: ltr; unicode-bidi: embed; }
-.prose pre { background: var(--ink); color: var(--paper); border-radius: 0; padding: 1rem; overflow-x: auto; direction: ltr; text-align: left; }
+.prose li::marker { font-weight: 800; }
+.prose blockquote { border-inline-start: 4px solid var(--pop); font-family: var(--font-display); font-weight: 600; padding-inline-start: 1em; color: var(--ink); font-size: 1.05em; }
+.prose code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9em; background: #ebecf0; padding: .1em .35em; border-radius: 6px; direction: ltr; unicode-bidi: embed; }
+.prose pre { background: var(--ink); color: #ffffff; border-radius: var(--radius-sm); padding: 1rem; overflow-x: auto; direction: ltr; text-align: left; }
 .prose pre code { background: transparent; color: inherit; padding: 0; }
-.prose table { width: 100%; border-collapse: collapse; font-size: .95em; }
-.prose th, .prose td { border-bottom: 1px solid var(--rule); padding: .6em .75em; text-align: start; vertical-align: top; }
-.prose th { border-bottom: 2px solid var(--ink); font-weight: 700; }
+.prose table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .95em; background: var(--paper-field); border: 2px solid var(--ink); border-radius: var(--radius-sm); overflow: hidden; }
+.prose th, .prose td { border-bottom: 1px solid var(--rule); padding: .65em .8em; text-align: start; vertical-align: top; }
+.prose tr:last-child td { border-bottom: 0; }
+.prose th { background: var(--accent-soft); border-bottom: 2px solid var(--ink); font-weight: 800; }
 @media (max-width: 640px) { .prose td code { overflow-wrap: anywhere; } .prose table { display: block; overflow-x: auto; } }
 .prose > .inline-cta { margin-block: 2em; }
-.prose img { border-radius: 0; }
+.prose img { border-radius: var(--radius-sm); }
 .prose figure { margin-block: 2em; }
-.prose figure img { width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 0; }
+.prose figure img { width: 100%; height: auto; border: 2px solid var(--ink); border-radius: var(--radius); background: #ffffff; }
 .prose figcaption { margin-top: .6em; font-size: .9rem; color: var(--ink-2); }
-.prose .definition { background: var(--paper-2); border-top: 2px solid var(--ink); padding: 1rem 1.2rem 1.1rem; }
-.prose hr { border: 0; border-top: 1px solid var(--rule); }
+.prose .definition { background: var(--accent-soft); border: 2px solid var(--ink); border-radius: var(--radius); box-shadow: var(--shadow-hard-sm); padding: 1rem 1.2rem 1.1rem; }
+.prose hr { border: 0; border-top: 2px solid var(--rule); }
 .prose h2, .prose h3 { scroll-margin-top: 6rem; }
 
 /* Skip link */
-.skip-link { position: absolute; top: -100px; inset-inline-start: 1rem; background: var(--ink); color: var(--paper); padding: .5rem 1rem; border-radius: 0; z-index: 100; }
+.skip-link { position: absolute; top: -100px; inset-inline-start: 1rem; background: var(--ink); color: #ffffff; padding: .5rem 1rem; border-radius: var(--radius-sm); z-index: 100; }
 .skip-link:focus { top: 1rem; }
 
-/* Accent budget: big serif numerals and stats sit in ink; blue is kept for links, the wordmark and one mark per screen. */
+/* Accent budget: "text-accent" is ink; a hover gets the yellow marker. */
 .font-display.text-accent, .h3.text-accent { color: var(--ink); }
-a:hover .font-display.text-accent, a.group:hover .h3 { color: var(--accent); }
+a.group:hover .h3 { background: linear-gradient(transparent 60%, var(--pop) 60%); }

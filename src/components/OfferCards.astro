@@ -15,22 +15,22 @@ const offers = OFFERS.filter((o) => o.slug !== exclude);
       {offers.map((o, i) => (
         <li class="rule-top reveal" style={`transition-delay:${i * 70}ms`}>
           <a href={o.href} class="group flex h-full flex-col">
-            <span class="font-display text-3xl text-accent" aria-hidden="true">0{i + 1}</span>
+            <span class="num-badge" aria-hidden="true">{i + 1}</span>
             <h3 class="h3 mt-4 group-hover:text-accent">{o.name}</h3>
             <p class="mt-3 flex-1 text-muted">{o.value}</p>
             <p class="mt-5 text-sm"><span class="text-muted">למי: </span>{o.audience}</p>
-            <span class="mt-5 inline-flex items-center gap-2 font-bold underline decoration-2 underline-offset-[.35em] decoration-transparent group-hover:decoration-accent">לפרטים <span class="transition group-hover:-translate-x-1" aria-hidden="true">←</span></span>
+            <span class="mt-5 inline-flex items-center gap-2 font-bold underline decoration-2 underline-offset-[.35em] decoration-transparent group-hover:decoration-pop">לפרטים <span class="transition group-hover:-translate-x-1" aria-hidden="true">←</span></span>
           </a>
         </li>
       ))}
     </ol>
     {audienceLinks && (
       <div class="mt-12 grid gap-4 sm:grid-cols-2">
-        <a href="/companies" class="group flex items-center justify-between gap-4 rounded-[4px] border-[1.5px] border-ink p-5 transition hover:bg-ink hover:text-bg">
-          <span><span class="block text-sm text-muted group-hover:text-bg">לחברות ולארגונים</span><span class="font-display text-xl">איך מכשירים ארגון שלם ל-AI</span></span><span aria-hidden="true">←</span>
+        <a href="/companies" class="group flex items-center justify-between gap-4 rounded-2xl border-2 border-ink bg-elev p-5 transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-hard">
+          <span><span class="block text-sm text-muted">לחברות ולארגונים</span><span class="font-display text-xl">איך מכשירים ארגון שלם ל-AI</span></span><span aria-hidden="true">←</span>
         </a>
-        <a href="/academia" class="group flex items-center justify-between gap-4 rounded-[4px] border-[1.5px] border-ink p-5 transition hover:bg-ink hover:text-bg">
-          <span><span class="block text-sm text-muted group-hover:text-bg">לאוניברסיטאות ולמכללות</span><span class="font-display text-xl">AI פרקטי לסטודנטים, לפני שוק העבודה</span></span><span aria-hidden="true">←</span>
+        <a href="/academia" class="group flex items-center justify-between gap-4 rounded-2xl border-2 border-ink bg-elev p-5 transition hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-hard">
+          <span><span class="block text-sm text-muted">לאוניברסיטאות ולמכללות</span><span class="font-display text-xl">AI פרקטי לסטודנטים, לפני שוק העבודה</span></span><span aria-hidden="true">←</span>
         </a>
       </div>
     )}
