@@ -4,10 +4,12 @@
  */
 import astro from '@astrojs/cloudflare/entrypoints/server';
 import { maybeSyncAnalytics, safeError, type AnalyticsEnv } from './lib/analytics';
+import { maybeEnsureKeyEvents } from './lib/ga-admin';
 
 export default {
   fetch: astro.fetch,
   async scheduled(_controller: ScheduledController, env: AnalyticsEnv, ctx: ExecutionContext) {
     ctx.waitUntil(maybeSyncAnalytics(env).then((r) => console.log('analytics sync', JSON.stringify(r)), (e) => console.error('analytics sync failed', safeError(e))));
+    ctx.waitUntil(maybeEnsureKeyEvents(env).then((r) => console.log('ga key events', JSON.stringify(r)), (e) => console.error('ga key events failed', safeError(e))));
   },
 };

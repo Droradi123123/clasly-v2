@@ -28,14 +28,14 @@ const b64url = (data: ArrayBuffer | string) => {
 };
 
 /** OAuth access token for a service account (JWT bearer grant, signed with WebCrypto). */
-async function accessToken(rawKey: string): Promise<string> {
+export async function accessToken(rawKey: string, scope: string = SCOPES): Promise<string> {
   const key = JSON.parse(rawKey) as { client_email: string; private_key: string; token_uri?: string };
   const pem = key.private_key.replace(/-----[^-]+-----/g, '').replace(/\s+/g, '');
   const der = Uint8Array.from(atob(pem), (c) => c.charCodeAt(0));
   const signingKey = await crypto.subtle.importKey('pkcs8', der, { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' }, false, ['sign']);
   const now = Math.floor(Date.now() / 1000);
   const tokenUri = key.token_uri ?? 'https://oauth2.googleapis.com/token';
-  const unsigned = `${b64url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }))}.${b64url(JSON.stringify({ iss: key.client_email, scope: SCOPES, aud: tokenUri, iat: now, exp: now + 3600 }))}`;
+  const unsigned = `${b64url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }))}.${b64url(JSON.stringify({ iss: key.client_email, scope, aud: tokenUri, iat: now, exp: now + 3600 }))}`;
   const signature = await crypto.subtle.sign('RSASSA-PKCS1-v1_5', signingKey, new TextEncoder().encode(unsigned));
   const res = await fetch(tokenUri, {
     method: 'POST',
@@ -163,7 +163,7 @@ export async function syncAnalytics(env: AnalyticsEnv): Promise<{ ga4: string; g
  */
 export async function maybeSyncAnalytics(env: AnalyticsEnv) {
   if (!env.DB) return { ga4: 'skipped', gsc: 'skipped' };
-  const last: any = await env.DB.prepare('SELECT created_at, error FROM analytics_snapshots ORDER BY id DESC LIMIT 1').first();
+  const last: any = await env.DB.prepare("SELECT created_at, error FROM analytics_snapshots WHERE source IN ('ga4', 'gsc') ORDER BY id DESC LIMIT 1").first();
   const age = last ? Date.now() - Date.parse(last.created_at) : Infinity;
   if (age < (last?.error ? 1 : 6) * 3600000) return { ga4: 'fresh', gsc: 'fresh' };
   if (!env.GOOGLE_SA_KEY) {
