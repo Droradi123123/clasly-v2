@@ -18,7 +18,7 @@ const BRAND = readFileSync(join(root, 'src/config/site.ts'), 'utf8').match(/BRAN
 prepareFonts();
 const sharp = (await import('sharp')).default;
 
-const PAPER = '#ffffff', INK = '#141414', INK2 = '#6a6a65', RULE = '#e2e2dd', ACCENT = '#1f3fd1';
+const PAPER = '#ffd23f', INK = '#15131d', INK2 = '#3b3846', RULE = '#15131d', ACCENT = '#15131d';
 // The full stop is a separate shape: a tspan inside an RTL-shaped line ends up on the wrong side.
 const brandMarkup = () => { const m = BRAND.match(/^(.*?)(AI)$/); return m ? `${esc(m[1])}<tspan fill="${ACCENT}">${m[2]}</tspan>` : esc(BRAND); };
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

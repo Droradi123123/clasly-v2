@@ -15,7 +15,7 @@ const rnd = () => { seed = (seed + 0x6d2b79f5) | 0; let t = Math.imul(seed ^ (se
 const r = (a: number, b: number) => a + rnd() * (b - a);
 const ri = (a: number, b: number) => Math.floor(r(a, b + 1));
 const W = 400, H = 225;
-const INK = '#141414', BLUE = '#1f3fd1', SOFT = '#dfe5fb', LINE = '#c9c9c3', GROUND = '#f4f4f1';
+const INK = '#15131d', BLUE = '#f5bd00', SOFT = '#fff4c2', LINE = '#c9c9d3', GROUND = '#ffffff';
 type El = { t: 'rect' | 'circle' | 'line' | 'path'; a: Record<string, string | number> };
 const els: El[] = [];
 const rect = (x: number, y: number, w: number, hh: number, fill: string, extra: Record<string, string | number> = {}) => els.push({ t: 'rect', a: { x, y, width: w, height: hh, fill, ...extra } });

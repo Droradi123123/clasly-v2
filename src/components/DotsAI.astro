@@ -23,9 +23,8 @@
     const cx = cv.getContext('2d')!;
     const css = getComputedStyle(document.documentElement);
     const INK = css.getPropertyValue('--ink').trim() || '#141414';
-    const BLUE = css.getPropertyValue('--accent').trim() || '#1f3fd1';
-    const SKY = css.getPropertyValue('--accent-soft-strong').trim() || '#9db0f5';
-    const COLORS = [INK, BLUE, SKY];
+    const POP = css.getPropertyValue('--pop-deep').trim() || '#f5bd00';
+    const COLORS = [INK, POP, INK];
     let t = 0;
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     let pts: P[] = [], w = 0, h = 0, dot = 2;
@@ -41,7 +40,7 @@
       const off = document.createElement('canvas'); off.width = w; off.height = h;
       const oc = off.getContext('2d')!;
       oc.fillStyle = '#000'; oc.textAlign = 'center'; oc.textBaseline = 'middle';
-      oc.font = `900 ${Math.floor(h * .8)}px "Frank Ruhl Libre", Georgia, serif`;
+      oc.font = `800 ${Math.floor(h * .8)}px "Rubik Variable", "Rubik", Arial, sans-serif`;
       oc.fillText('AI', w / 2, h * .47);
       const data = oc.getImageData(0, 0, w, h).data;
       const gap = Math.max(5, Math.round(w / 88));
@@ -92,7 +91,7 @@
     let rt = 0;
     window.addEventListener('resize', () => { clearTimeout(rt); rt = window.setTimeout(() => { build(); start(); }, 150); });
 
-    const ready = document.fonts ? document.fonts.load('900 100px "Frank Ruhl Libre"') : Promise.resolve();
+    const ready = document.fonts ? document.fonts.load('800 100px "Rubik Variable"') : Promise.resolve();
     ready.catch(() => {}).finally(() => { build(); start(); });
   });
 </script>

@@ -58,7 +58,7 @@ const schema = [
       </div>
       <aside class="space-y-4 lg:sticky lg:top-24 lg:self-start">
         <div class="card p-5">
-          <p class="eyebrow">{offer.name} ל{d.profession}</p>
+          <p class="font-display text-lg font-extrabold leading-snug">{offer.name} ל{d.profession}</p>
           <p class="mt-2 text-sm text-muted">{offer.value}</p>
           <a href={whatsappUrl(`שלום, קראתי את "AI ל${d.profession}" ואשמח לשמוע על ${offer.name} לצוות שלנו.`)} target="_blank" rel="noopener" class="btn btn-primary mt-4 w-full" data-track="whatsapp_click" data-track-label={`ai-for:${d.slug}`}>דברו איתנו בוואטסאפ</a>
           <a href={d.relatedOffer} class="mt-2 block text-center text-sm text-accent underline underline-offset-2">{offerAnchor(d.relatedOffer, d.slug)}</a>

@@ -3,7 +3,7 @@ import { SITE } from '@/config/site';
 interface Props { audienceType?: 'academia' | 'company' | 'executive' | ''; topic?: string; compact?: boolean }
 const { audienceType = '', topic = '', compact = false } = Astro.props;
 ---
-<form class="lead-form card bg-elev p-6" method="post" action="/api/lead" novalidate aria-describedby="form-help">
+<form class="lead-form card card-lift bg-elev p-6" method="post" action="/api/lead" novalidate aria-describedby="form-help">
   <input type="hidden" name="audience_type" value={audienceType} />
   <input type="hidden" name="topic" value={topic} />
   <input type="hidden" name="page" value={Astro.url.pathname} />
@@ -13,23 +13,23 @@ const { audienceType = '', topic = '', compact = false } = Astro.props;
   <div class={`grid gap-4 ${compact ? '' : 'sm:grid-cols-2'}`}>
     <label class="block text-sm">
       <span class="font-bold">שם</span>
-      <input name="name" required minlength="2" autocomplete="name" class="mt-1 w-full rounded-[3px] border border-line bg-elev px-3 py-2.5 focus:border-accent" />
+      <input name="name" required minlength="2" autocomplete="name" class="mt-1 w-full rounded-xl border-2 border-ink bg-elev px-3 py-2.5 focus:bg-accent-soft" />
     </label>
     <label class="block text-sm">
       <span class="font-bold">ארגון</span>
-      <input name="organization" required autocomplete="organization" class="mt-1 w-full rounded-[3px] border border-line bg-elev px-3 py-2.5 focus:border-accent" />
+      <input name="organization" required autocomplete="organization" class="mt-1 w-full rounded-xl border-2 border-ink bg-elev px-3 py-2.5 focus:bg-accent-soft" />
     </label>
     <label class="block text-sm sm:col-span-2">
       <span class="font-bold">טלפון או אימייל</span>
-      <input name="contact" required autocomplete="on" placeholder="054-0000000 או name@company.co.il" dir="auto" class="mt-1 w-full rounded-[3px] border border-line bg-elev px-3 py-2.5 focus:border-accent" />
+      <input name="contact" required autocomplete="on" placeholder="054-0000000 או name@company.co.il" dir="auto" class="mt-1 w-full rounded-xl border-2 border-ink bg-elev px-3 py-2.5 focus:bg-accent-soft" />
     </label>
     <label class="block text-sm sm:col-span-2">
       <span class="font-bold">מה אתם צריכים?</span>
-      <textarea name="message" required minlength="10" rows="3" placeholder="לדוגמה: סדנת n8n לצוות תפעול של 20 אנשים, בחודש הבא" class="mt-1 w-full rounded-[3px] border border-line bg-elev px-3 py-2.5 focus:border-accent"></textarea>
+      <textarea name="message" required minlength="10" rows="3" placeholder="לדוגמה: סדנת n8n לצוות תפעול של 20 אנשים, בחודש הבא" class="mt-1 w-full rounded-xl border-2 border-ink bg-elev px-3 py-2.5 focus:bg-accent-soft"></textarea>
     </label>
     <label class="block text-sm sm:col-span-2">
       <span class="font-bold">איך שמעתם עלינו? <span class="font-normal text-muted">(לא חובה)</span></span>
-      <select name="heard_from" class="mt-1 w-full rounded-[3px] border border-line bg-elev px-3 py-2.5 focus:border-accent">
+      <select name="heard_from" class="mt-1 w-full rounded-xl border-2 border-ink bg-elev px-3 py-2.5 focus:bg-accent-soft">
         <option value="">בחרו</option>
         <option>חיפוש בגוגל</option>
         <option>ChatGPT או כלי AI אחר</option>

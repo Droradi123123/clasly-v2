@@ -11,7 +11,7 @@ import { whatsappUrl } from '@/config/site';
 interface Props { title: string; text: string; whatsappMessage: string; trackLabel: string; mobileOnly?: boolean; at?: number; intoProse?: boolean; class?: string }
 const { title, text, whatsappMessage, trackLabel, mobileOnly = false, at = 1, intoProse = mobileOnly, class: cls = '' } = Astro.props;
 ---
-<aside data-at={at} class={`inline-cta card bg-accent-soft p-5 md:p-6 ${mobileOnly ? 'lg:hidden' : ''} ${cls}`} aria-label="יצירת קשר">
+<aside data-at={at} class={`inline-cta card card-lift !bg-accent-soft p-5 md:p-6 ${mobileOnly ? 'lg:hidden' : ''} ${cls}`} aria-label="יצירת קשר">
   <p class="font-display text-xl font-bold leading-snug">{title}</p>
   <p class="mt-1 text-sm text-muted">{text}</p>
   <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-3">

@@ -3,8 +3,8 @@
  * Renders an article figure from SVG to PNG with the site fonts, so Hebrew text in diagrams looks like the site.
  * Usage: npm run figure -- <in.svg> <public/blog/<slug>/<name>.png> [width=1600]
  * In the SVG use font-family="Secular One" for headings and "Assistant" (font-weight 400 or 700) for text,
- * direction="rtl" on Hebrew <text>, and the site palette: ink #141414, blue #1f3fd1, soft blue #e9edfd,
- * light blue #9db0f5, rules #e2e2dd, white background. Keep a viewBox; the PNG is scaled to the given width.
+ * direction="rtl" on Hebrew <text>, and the site palette: ink #15131d, yellow #ffd23f (fills, never text), soft yellow #fff4c2,
+ * deep yellow #f5bd00, rules #e2e2e9, 2px ink outlines, white background. Keep a viewBox; the PNG is scaled to the given width.
  */
 import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
