@@ -12,6 +12,7 @@ Owner request: reach the top three on the core academia queries ("קורס ai ל
 - `/blog/ai-course-for-universities-and-colleges` is the one page for institutions: the whole-institution program, workshops and the student course. It absorbed `/blog/ai-workshop-for-academic-institutions` and `/blog/ai-course-for-academia-what-is-different`.
 - Every cluster page links to these two with exact-match anchors. Satellite pages (lecturers, research, university staff, department heads, ChatGPT for faculty) keep their own narrow focus phrase and don't target the head terms.
 - Rule from now on: no new article may target a faculty-wide or institution-wide query. New angles go into one of the two pages as a section.
+- Paid search (2026-12-13): `/lp/ai-for-faculty` is a noindex landing page for Google Ads on the faculty cluster. It stays out of the sitemap and the navigation so it never competes with `/blog/ai-course-for-faculty`. Leads from it carry `gclid` or `utm_source=google` in the `landing` field.
 
 ## 1. Where we stand (Search Console, 28 days to 2026-11-07)
 

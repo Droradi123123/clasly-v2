@@ -1,7 +1,7 @@
 ---
 import { SITE } from '@/config/site';
-interface Props { audienceType?: 'academia' | 'company' | 'executive' | ''; topic?: string; compact?: boolean }
-const { audienceType = '', topic = '', compact = false } = Astro.props;
+interface Props { audienceType?: 'academia' | 'company' | 'executive' | ''; topic?: string; compact?: boolean; placeholder?: string }
+const { audienceType = '', topic = '', compact = false, placeholder = 'לדוגמה: סדנת n8n לצוות תפעול של 20 אנשים, בחודש הבא' } = Astro.props;
 ---
 <form class="lead-form card card-lift bg-elev p-6" method="post" action="/api/lead" novalidate aria-describedby="form-help">
   <input type="hidden" name="audience_type" value={audienceType} />
@@ -25,7 +25,7 @@ const { audienceType = '', topic = '', compact = false } = Astro.props;
     </label>
     <label class="block text-sm sm:col-span-2">
       <span class="font-bold">מה אתם צריכים?</span>
-      <textarea name="message" required minlength="10" rows="3" placeholder="לדוגמה: סדנת n8n לצוות תפעול של 20 אנשים, בחודש הבא" class="mt-1 w-full rounded-xl border-2 border-ink bg-elev px-3 py-2.5 focus:bg-accent-soft"></textarea>
+      <textarea name="message" required minlength="10" rows="3" placeholder={placeholder} class="mt-1 w-full rounded-xl border-2 border-ink bg-elev px-3 py-2.5 focus:bg-accent-soft"></textarea>
     </label>
     <label class="block text-sm sm:col-span-2">
       <span class="font-bold">איך שמעתם עלינו? <span class="font-normal text-muted">(לא חובה)</span></span>
