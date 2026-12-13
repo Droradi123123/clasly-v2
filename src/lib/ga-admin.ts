@@ -2,13 +2,14 @@
  * Makes sure the contact events the site sends (src/lib/client.ts) are key events in GA4, so Google Ads
  * can import them as conversions. Idempotent: lists the property's key events and creates only the missing
  * ones from KEY_EVENTS. Needs the service account (GOOGLE_SA_KEY) to have the Editor role on the GA4 property;
- * with Viewer only, Google answers 403 and the error is stored in D1 for the owner to see.
- * Each attempt is logged in analytics_snapshots with source 'ga4-keyevents' (no schema change).
+ * with Viewer only, Google answers 403 and the error is returned and kept in KV.
+ * The last attempt is kept in KV (AGENT_KV, key 'ga4-keyevents') so the cron knows whether to try again.
  */
 import { accessToken, safeError, type AnalyticsEnv } from './analytics';
 
 const SCOPE = 'https://www.googleapis.com/auth/analytics.edit';
-const SOURCE = 'ga4-keyevents';
+const KV_KEY = 'ga4-keyevents';
+type Env = AnalyticsEnv & { AGENT_KV?: KVNamespace };
 export const KEY_EVENTS = [
   { eventName: 'lead_form_submit', countingMethod: 'ONCE_PER_EVENT' },
   { eventName: 'whatsapp_click', countingMethod: 'ONCE_PER_SESSION' },
@@ -16,7 +17,12 @@ export const KEY_EVENTS = [
   { eventName: 'phone_click', countingMethod: 'ONCE_PER_SESSION' },
 ] as const;
 
-type Result = { status: 'done' | 'error' | 'skipped' | 'fresh'; existing?: string[]; created?: string[]; error?: string };
+type Result = { status: 'done' | 'error' | 'skipped' | 'fresh'; existing?: string[]; created?: string[]; error?: string; at?: string };
+
+async function remember(env: Env, result: Result) {
+  try { await env.AGENT_KV?.put(KV_KEY, JSON.stringify({ ...result, at: new Date().toISOString() })); } catch {}
+  return result;
+}
 
 async function call(url: string, token: string, init: RequestInit = {}): Promise<any> {
   const res = await fetch(url, { ...init, headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' } });
@@ -25,11 +31,10 @@ async function call(url: string, token: string, init: RequestInit = {}): Promise
   return body;
 }
 
-export async function ensureKeyEvents(env: AnalyticsEnv): Promise<Result> {
-  if (!env.DB || !env.GOOGLE_SA_KEY || !env.GA4_PROPERTY_ID) return { status: 'skipped' };
+export async function ensureKeyEvents(env: Env): Promise<Result> {
+  if (!env.GOOGLE_SA_KEY || !env.GA4_PROPERTY_ID) return { status: 'skipped' };
   const property = env.GA4_PROPERTY_ID.replace(/\D/g, '');
   const base = `https://analyticsadmin.googleapis.com/v1beta/properties/${property}/keyEvents`;
-  const day = new Date().toISOString().slice(0, 10);
   try {
     const token = await accessToken(env.GOOGLE_SA_KEY, SCOPE);
     const list = await call(`${base}?pageSize=200`, token);
@@ -40,21 +45,17 @@ export async function ensureKeyEvents(env: AnalyticsEnv): Promise<Result> {
       await call(base, token, { method: 'POST', body: JSON.stringify(k) });
       created.push(k.eventName);
     }
-    const result: Result = { status: 'done', existing, created };
-    await env.DB.prepare('INSERT INTO analytics_snapshots (source, start_date, end_date, payload) VALUES (?, ?, ?, ?)').bind(SOURCE, day, day, JSON.stringify(result)).run();
-    return result;
+    return remember(env, { status: 'done', existing, created });
   } catch (e) {
-    const error = safeError(e);
-    await env.DB.prepare('INSERT INTO analytics_snapshots (source, start_date, end_date, error) VALUES (?, ?, ?, ?)').bind(SOURCE, day, day, error).run();
-    return { status: 'error', error };
+    return remember(env, { status: 'error', error: safeError(e) });
   }
 }
 
 /** Cron entry: stops once a run succeeded; after a failure, tries again at most every 6 hours. */
-export async function maybeEnsureKeyEvents(env: AnalyticsEnv): Promise<Result> {
-  if (!env.DB) return { status: 'skipped' };
-  const last: any = await env.DB.prepare('SELECT created_at, error FROM analytics_snapshots WHERE source = ? ORDER BY id DESC LIMIT 1').bind(SOURCE).first();
-  if (last && !last.error) return { status: 'fresh' };
-  if (last && Date.now() - Date.parse(last.created_at) < 6 * 3600000) return { status: 'fresh' };
+export async function maybeEnsureKeyEvents(env: Env): Promise<Result> {
+  if (!env.AGENT_KV) return { status: 'skipped' };
+  const last = (await env.AGENT_KV.get(KV_KEY, 'json').catch(() => null)) as Result | null;
+  if (last?.status === 'done') return { status: 'fresh' };
+  if (last?.at && Date.now() - Date.parse(last.at) < 6 * 3600000) return { status: 'fresh' };
   return ensureKeyEvents(env);
 }

@@ -1,7 +1,6 @@
 import type { APIRoute } from 'astro';
 import { json, getEnv, clientIp } from '@/lib/env';
 import { rateLimit } from '@/lib/ratelimit';
-import { db } from '@/lib/db';
 import { ensureKeyEvents } from '@/lib/ga-admin';
 import { safeError } from '@/lib/analytics';
 
@@ -16,10 +15,8 @@ export const POST: APIRoute = async ({ request }) => {
   const env = getEnv();
   const rl = await rateLimit(env.AGENT_KV, `ga-key-events:${clientIp(request)}`, 5, 3600);
   if (!rl.ok) return json({ ok: false }, 429);
-  const database = db();
-  if (!database) return json({ ok: false, status: 'no database' }, 503);
   try {
-    const result = await ensureKeyEvents({ ...env, DB: database });
+    const result = await ensureKeyEvents(env);
     return json({ ok: result.status === 'done', ...result }, result.status === 'error' ? 502 : 200);
   } catch (e) {
     return json({ ok: false, error: safeError(e) }, 500);
