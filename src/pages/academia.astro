@@ -24,12 +24,12 @@ const faq = [
 ];
 const schema = [breadcrumbSchema(crumbs), faqSchema(faq), serviceSchema({ name: 'הרצאות וקורסי AI לאקדמיה', description, path, serviceType: 'AI education for academia', audience: 'Universities and colleges in Israel' })];
 const staffTracks = [
-  { title: 'תוכנית לכל המוסד', text: 'החלטות על כלים, נתונים וציונים, פיילוט ביחידה אחת ומסלול לכל קהל.', href: '/blog/ai-workshop-for-academic-institutions' },
-  { title: 'סדנה לסגל אקדמי', text: 'הוראה ומחקר ביום אחד: מטלה מעודכנת, מחוון ושגרת מחקר.', href: '/blog/ai-workshop-for-faculty-and-teachers' },
+  { title: 'סדנת AI לאוניברסיטאות ולמוסדות אקדמיים', text: 'תוכנית לכל המוסד: החלטות על כלים, נתונים וציונים, פיילוט ביחידה אחת, מסלול לכל קהל וקורס לסטודנטים.', href: '/blog/ai-course-for-universities-and-colleges' },
+  { title: 'קורס AI לסגל אקדמי', text: 'סדנה ביום אחד או קורס לאורך סמסטר: מטלה מעודכנת, מחוון ושגרת מחקר, על החומר של המשתתפים.', href: '/blog/ai-course-for-faculty' },
   { title: 'סדנה למרצים', text: 'מבחן מטלה, שינוי שמחייב חשיבה מקורית, מחוון וכללים לסטודנטים בסילבוס.', href: '/blog/ai-workshop-for-lecturers' },
   { title: 'סדנה לחוקרים', text: 'סקירת ספרות, ניתוח וכתיבה עם בדיקת מקורות בכל שלב.', href: '/blog/ai-workshop-for-academic-research' },
   { title: 'סדנה לעובדי מנהלה', text: 'פניות, מסמכים ונהלים: תהליך אחד שעובד ביחידה כבר בשבוע הבא.', href: '/blog/ai-workshop-for-university-staff' },
-  { title: 'קורס לסגל אקדמי', text: 'ליווי לאורך כמה מפגשים, עם תרגול על הקורסים והמחקר של המשתתפים.', href: '/blog/ai-course-for-faculty' },
+  { title: 'קורס ChatGPT לסגל אקדמי', text: 'למוסד שעובד עם ChatGPT: GPT לקורס, מצב לימוד ופרטיות.', href: '/blog/chatgpt-course-for-faculty' },
 ];
 const blocks = [
   { title: 'תוכניות יזמות', text: `${PROGRAM_NAMES.claudeCodeDay} או ${PROGRAM_NAMES.productBuildersCourse}: הסטודנטים בונים מוצר עובד, לא מצגת.` , href: '/workshops' },
@@ -124,6 +124,6 @@ const blocks = [
   </div></section>
   <!-- Testimonials for academia: hidden until genuine quotes are collected (TODO.md). -->
   <FAQ items={faq} />
-  <RelatedArticles title="מדריכים לאוניברסיטאות ולמכללות" slugs={['ai-course-for-universities-and-colleges', 'ai-course-for-academia-what-is-different', 'ai-for-entrepreneurship-programs', 'build-product-with-ai-without-developers', 'claude-code-for-non-developers', 'ai-agents-bootcamp-who-is-it-for']} moreHref="/topics/ai-in-education" moreLabel="לכל המדריכים לאקדמיה ולחינוך" />
+  <RelatedArticles title="מדריכים לאוניברסיטאות ולמכללות" slugs={['ai-course-for-universities-and-colleges', 'ai-course-for-faculty', 'ai-for-entrepreneurship-programs', 'build-product-with-ai-without-developers', 'claude-code-for-non-developers', 'ai-agents-bootcamp-who-is-it-for']} moreHref="/topics/ai-in-education" moreLabel="לכל המדריכים לאקדמיה ולחינוך" />
   <CTA whatsappMessage="שלום, אני ממוסד אקדמי ואשמח לשמוע על קורס או סדנת AI לתוכנית שלנו." audienceType="academia" topic="אקדמיה" trackLabel="academia" title="בואו נבנה תוכנית AI לסטודנטים שלכם" />
 </BaseLayout>

@@ -19,13 +19,13 @@ Create a draft with `npm run new-article -- "ביטוי" --slug slug --hub hub -
 9. ~~סדנת n8n למחלקת HR: 5 אוטומציות ביום אחד~~ ✅ `/blog/ai-workshop-for-hr-teams`
 10. סדנת סוכני AI למפתחים: מה לומדים ביום
 11. ~~סדנת AI לצוות שיווק: תוכן, קמפיינים ואוטומציה~~ ✅ `/blog/ai-workshop-for-marketing-teams`
-12. ~~סדנת AI למורים ולסגל אקדמי~~ ✅ `/blog/ai-workshop-for-faculty-and-teachers`
+12. ~~סדנת AI למורים ולסגל אקדמי~~ ✅ `/blog/ai-workshop-for-faculty-and-teachers` (merged into `/blog/ai-course-for-faculty` on 2026-12-13)
 13. סדנת פרומפטים לארגון: האם היא עדיין רלוונטית
 
 ## Courses (קורסים)
 14. ~~קורס AI לעובדים: סילבוס לדוגמה ל-4 מפגשים~~ ✅ `/blog/ai-course-for-employees-sample-syllabus`
 15. ~~הכשרת AI לארגונים: איך מודדים שהיא עבדה~~ ✅ `/blog/ai-training-for-organizations-how-to-measure`
-16. ~~קורס בינה מלאכותית לאקדמיה: מה שונה מקורס לחברות~~ ✅ `/blog/ai-course-for-academia-what-is-different`
+16. ~~קורס בינה מלאכותית לאקדמיה: מה שונה מקורס לחברות~~ ✅ `/blog/ai-course-for-academia-what-is-different` (merged into `/blog/ai-course-for-universities-and-colleges` on 2026-12-13)
 17. ~~בוטקמפ סוכני AI: למי זה מתאים~~ ✅ `/blog/ai-agents-bootcamp-who-is-it-for`
 18. ~~קורס בניית מוצרים עם AI לתוכנית יזמות~~ ✅ `/blog/ai-for-entrepreneurship-programs`
 19. ~~הכשרת AI לצוות שירות לקוחות~~ ✅ `/blog/ai-training-for-customer-service-teams`
@@ -74,7 +74,7 @@ Create a draft with `npm run new-article -- "ביטוי" --slug slug --hub hub -
 66. ~~קורס AI לסגל אקדמי: מה לומדים ומה המרצים יוצאים איתו~~ ✅ `/blog/ai-course-for-faculty`
 67. ~~סדנת AI לעובדי אוניברסיטה: איך הסגל המנהלי חוסך עבודה~~ ✅ `/blog/ai-workshop-for-university-staff`
 68. ~~סדנת AI למרצים: מטלות, הערכה וכללים לסטודנטים~~ ✅ `/blog/ai-workshop-for-lecturers`
-69. ~~סדנת AI למוסדות אקדמיים: איך בונים תוכנית לכל המוסד~~ ✅ `/blog/ai-workshop-for-academic-institutions`
+69. ~~סדנת AI למוסדות אקדמיים: איך בונים תוכנית לכל המוסד~~ ✅ `/blog/ai-workshop-for-academic-institutions` (merged into `/blog/ai-course-for-universities-and-colleges` on 2026-12-13)
 70. ~~השתלמות AI למורים: מה לומדים ואיך בונים השתלמות לצוות~~ ✅ `/blog/ai-training-for-teachers`
 71. ~~סדנת AI למנהלי חוגים ודיקנים: החלטות, מדיניות ותקציב~~ ✅ `/blog/ai-workshop-for-department-heads`
 72. ~~Claude for Education: מה זה ומה מקבל מוסד אקדמי~~ ✅ `/blog/what-is-claude-for-education`
