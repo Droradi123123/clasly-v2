@@ -8,12 +8,13 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Wordmark from '@/components/Wordmark.astro';
 import LeadForm from '@/components/LeadForm.astro';
-import { LOGOS, PROOF_POINTS, PHONE_DISPLAY, PHONE_E164, whatsappUrl } from '@/config/site';
+import { LOGOS, PROOF_POINTS, PHONE_DISPLAY, PHONE_E164, CONTACT_EMAIL, whatsappUrl } from '@/config/site';
 
 const path = '/lp/ai-for-faculty';
 const title = 'קורס בינה מלאכותית לסגל אקדמי: סדנאות והדרכות';
 const description = 'קורס, סדנה או הדרכה בבינה מלאכותית לסגל אקדמי: כל מרצה עובד על הסילבוס, המטלה והמחקר שלו. פרונטלי במוסד או ב-Zoom.';
 const wa = whatsappUrl('שלום, אני ממוסד אקדמי ואשמח לשמוע על קורס או סדנת AI לסגל שלנו.');
+const mail = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('הכשרת AI לסגל אקדמי')}&body=${encodeURIComponent('שלום, אני ממוסד אקדמי ואשמח לשמוע על קורס או סדנת AI לסגל שלנו.\n\nמוסד:\nמספר משתתפים משוער:\nמועד מועדף:')}`;
 const academic = LOGOS.filter((l) => l.audience === 'academia' && !l.placeholder);
 
 const formats = [
@@ -45,7 +46,7 @@ const faq = [
     <div class="container-x flex h-16 items-center justify-between gap-3">
       <Wordmark />
       <div class="flex items-center gap-2">
-        <span class="hidden sm:block"><a href={`tel:${PHONE_E164}`} class="btn-outline" dir="ltr" data-track="phone_click" data-track-label="lp-faculty-header">{PHONE_DISPLAY}</a></span>
+        <span class="hidden sm:block"><a href={mail} class="btn-outline" data-track="email_click" data-track-label="lp-faculty-header">שלחו מייל</a></span>
         <a href={wa} target="_blank" rel="noopener" class="btn btn-primary" data-track="whatsapp_click" data-track-label="lp-faculty-header">וואטסאפ</a>
       </div>
     </div>
@@ -58,6 +59,11 @@ const faq = [
           <p class="eyebrow">לסגל אקדמי באוניברסיטאות ובמכללות</p>
           <h1 class="h1 mt-4">קורס בינה מלאכותית לסגל אקדמי</h1>
           <p class="lead mt-5 !text-ink">סדנה, קורס או הדרכה שבה כל מרצה עובד על הסילבוס, המטלה והמחקר שלו. בסוף כל אחד יוצא עם תוצר שנכנס לשימוש כבר בסמסטר הבא.</p>
+          <div class="mt-8 grid gap-3 sm:flex sm:flex-wrap">
+            <a href={wa} target="_blank" rel="noopener" class="btn btn-primary text-lg" data-track="whatsapp_click" data-track-label="lp-faculty-hero">שלחו לנו וואטסאפ</a>
+            <a href={mail} class="btn btn-outline min-h-12 text-lg" data-track="email_click" data-track-label="lp-faculty-hero">שלחו לנו מייל</a>
+          </div>
+          <p class="mt-3 text-sm font-medium">מענה תוך יום עסקים · <a href={mail} class="whitespace-nowrap underline" dir="ltr" data-track="email_click" data-track-label="lp-faculty-hero-address">{CONTACT_EMAIL}</a> · <a href={`tel:${PHONE_E164}`} class="whitespace-nowrap underline" dir="ltr" data-track="phone_click" data-track-label="lp-faculty-hero">{PHONE_DISPLAY}</a></p>
           <ul class="mt-6 space-y-2 font-medium">
             <li class="flex gap-2"><span aria-hidden="true">✓</span>מעבירים אנשים שמטמיעים AI בחברות טכנולוגיה מובילות</li>
             <li class="flex gap-2"><span aria-hidden="true">✓</span>מסלול נפרד למרצים, לחוקרים ולעובדי מנהלה</li>
@@ -65,7 +71,7 @@ const faq = [
           </ul>
         </div>
         <div id="form" class="md:col-span-5">
-          <p class="mb-3 font-display text-xl font-extrabold">השאירו פרטים ונחזור תוך יום עסקים</p>
+          <p class="mb-3 font-display text-xl font-extrabold">מעדיפים טופס? השאירו פרטים</p>
           <LeadForm audienceType="academia" topic="lp-faculty" compact placeholder="לדוגמה: סדנה לסגל של פקולטה, כ-20 מרצים, בסמסטר הבא" />
         </div>
       </div>
@@ -156,16 +162,16 @@ const faq = [
         <p class="lead mt-4 !text-ink">שיחה של 30 דקות, ואחריה הצעה עם סילבוס ולוח זמנים. בלי התחייבות.</p>
         <div class="mt-8 flex flex-wrap justify-center gap-3">
           <a href={wa} target="_blank" rel="noopener" class="btn btn-primary" data-track="whatsapp_click" data-track-label="lp-faculty-footer">שלחו וואטסאפ</a>
-          <a href={`tel:${PHONE_E164}`} class="btn btn-outline min-h-12" data-track="phone_click" data-track-label="lp-faculty-footer">התקשרו: <span dir="ltr">{PHONE_DISPLAY}</span></a>
-          <a href="#form" class="btn btn-outline min-h-12" data-track="cta_click" data-track-label="lp-faculty-form">השאירו פרטים</a>
+          <a href={mail} class="btn btn-outline min-h-12" data-track="email_click" data-track-label="lp-faculty-footer">שלחו מייל</a>
         </div>
+        <p class="mt-4 text-sm font-medium"><a href={mail} class="whitespace-nowrap underline" dir="ltr" data-track="email_click" data-track-label="lp-faculty-footer-address">{CONTACT_EMAIL}</a> · <a href={`tel:${PHONE_E164}`} class="whitespace-nowrap underline" dir="ltr" data-track="phone_click" data-track-label="lp-faculty-footer">{PHONE_DISPLAY}</a> · <a href="#form" class="underline" data-track="cta_click" data-track-label="lp-faculty-form">טופס</a></p>
       </div>
     </section>
   </div>
 
   <div class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t-2 border-ink bg-elev p-2 md:hidden">
     <a href={wa} target="_blank" rel="noopener" class="btn btn-primary justify-center" data-track="whatsapp_click" data-track-label="lp-faculty-sticky">וואטסאפ</a>
-    <a href={`tel:${PHONE_E164}`} class="btn btn-outline justify-center" data-track="phone_click" data-track-label="lp-faculty-sticky">התקשרו</a>
+    <a href={mail} class="btn btn-outline justify-center" data-track="email_click" data-track-label="lp-faculty-sticky">מייל</a>
   </div>
   <div class="h-16 md:hidden" aria-hidden="true"></div>
 </BaseLayout>
