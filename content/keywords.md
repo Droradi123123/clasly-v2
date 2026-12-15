@@ -73,13 +73,18 @@ Each one gets an article or a glossary term page.
 44. ~~Claude ב-Chrome: סוכן שעובד בדפדפן, הרשאות ושימוש בטוח~~ ✅ `/blog/claude-in-chrome-guide` (2026-12-08). Fallback pick: no new unmapped search gap. (sources: Claude Help Center "Get started with Claude in Chrome", "Use Claude in Chrome safely", "Claude in Chrome permissions guide"; added 2026-12-04)
 45. ~~Research ב-Claude: מתי להשתמש במחקר מעמיק ומתי בחיפוש רגיל~~ ✅ `/blog/claude-research-guide`
 46. ~~שיתוף Artifacts ב-Claude: לבנות כלי קטן ולשתף אותו עם הצוות~~ ✅ `/blog/claude-artifacts-sharing`
-47. Claude Meetings: סיכום פגישות מתוך היומן, מה הוא שומר ואיך מנהלים אותו (source: Claude Help Center "Use Claude Meetings"; link with `/blog/ai-document-meeting-summary`)
+47. ~~Claude Meetings: סיכום פגישות מתוך היומן, מה הוא שומר ואיך מנהלים אותו~~ ✅ `/blog/claude-meetings-guide` (2026-12-15). Fallback pick: the search candidates were already assigned in the education target map, covered, or would cannibalize `/blog/ai-training-for-recruiters`.
 48. ניהול Skills בארגון: איך מפיצים Skills לכל הצוות (source: Claude Help Center "Provision and manage skills for your organization"; link with the Claude Skills page)
 49. מגבלות שימוש ב-Claude: למה נגמרות ההודעות ואיך עובדים חכם יותר (source: Claude Help Center "Usage limit best practices"; added 2026-12-06)
 50. יצירת קבצים ב-Claude: Excel, Word, PowerPoint ו-PDF מתוך שיחה (source: Claude Help Center "Create and edit files with Claude"; link with `/blog/ai-for-excel`)
 51. מצב קולי ב-Claude: לדבר עם AI בדרך לעבודה, מה עובד ומה לא (source: Claude Help Center "Use voice mode")
 52. Connectors ב-Claude: מה זה, איך מחברים ומה ההבדל בין מחשב לדפדפן (sources: Claude Help Center "Use connectors to extend Claude's capabilities", "When to use desktop and web connectors"; check overlap with `/blog/mcp-for-beginners` first)
 53. Plugins ב-Claude: לנהל Skills, Connectors ותוספים מעמוד אחד (sources: Claude Help Center "Manage plugins, skills, and connectors from one Plugins page", "Browse skills, connectors, and plugins in one directory")
+58. Claude Sheets: גיליון בתוך Claude, מתי הוא עדיף על Excel (source: Claude Help Center "Available beta and research preview features", then the linked Claude Sheets article; link with `/blog/ai-for-excel`; added 2026-12-15)
+59. Claude Whiteboards: לוח משותף לסיעור מוחות ולתכנון עם הצוות (source: Claude Help Center "Available beta and research preview features", then the linked Whiteboards article; link with `/blog/claude-meetings-guide` and `/blog/claude-artifacts-sharing`; added 2026-12-15)
+60. Claude Data: לשאול שאלות על נתוני הארגון בלי SQL (source: Claude Help Center "Get started with Claude Data"; added 2026-12-15)
+61. מעקב הוצאות על Claude לפי מחלקה: קודי עלות ותגיות פרויקט (source: Claude Help Center "Available beta and research preview features", then the linked "Track spend by cost code with project tags" article; link with `/blog/token-costs-how-to-control-llm-spend`; added 2026-12-15)
+62. להתקין Artifact כאפליקציה: כלי פנימי קטן שנפתח כמו אפליקציה (source: Claude Help Center "Available beta and research preview features", then the linked "Install artifacts as apps" article; check overlap with `/blog/claude-artifacts-sharing` first; added 2026-12-15)
 
 ## B. Commercial queries close to a purchase (leads)
 Each one gets an article that links to its money page, or a landing page. Don't repeat the RESERVED phrases.
