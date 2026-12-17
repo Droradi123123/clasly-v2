@@ -122,6 +122,7 @@ Create a draft with `npm run new-article -- "ביטוי" --slug slug --hub hub -
 114. ~~OpenAI dots: מה זה, מה הוא עושה ואיך מתחילים~~ ✅ `/blog/openai-dots-guide`
 115. ~~מדיניות לסוכני AI אישיים בארגון: תבנית ל-Duet ול-dots~~ ✅ `/blog/personal-ai-agents-policy`
 116. ~~Claude Meetings: Claude בשיחת Google Meet, הפעלה ופרטיות~~ ✅ `/blog/claude-meetings-guide`
+117. ~~ניהול Skills בארגון: איך מפיצים Skills לכל הצוות ב-Claude~~ ✅ `/blog/claude-skills-for-organizations`
 
 ## n8n and agents
 41. איך בונים סוכן AI עם n8n לוואטסאפ
