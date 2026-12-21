@@ -1,4 +1,5 @@
 ---
+import { AUTHOR } from '@/data/author';
 import InlineCTA from '@/components/InlineCTA.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumbs from '@/components/Breadcrumbs.astro';
@@ -50,7 +51,7 @@ const ctaByOffer: Record<string, string> = {
         <h1 class="h1 max-w-4xl">{d.title}</h1>
         <p class="lead mt-5 max-w-3xl">{d.description}</p>
         <p class="mt-4 text-sm text-muted">
-          נכתב על ידי <a href="/team" class="underline underline-offset-2 hover:text-accent">צוות היישום של RealAI</a> · {minutes} דקות קריאה · עודכן לאחרונה: <time datetime={iso(d.updatedAt)}>{d.updatedAt.toLocaleDateString('he-IL', { year: 'numeric', month: 'long', day: 'numeric' })}</time>
+          נכתב על ידי <a href={`/team#${AUTHOR.id}`} rel="author" class="underline underline-offset-2 hover:text-accent">{AUTHOR.name}</a> · {minutes} דקות קריאה · עודכן לאחרונה: <time datetime={iso(d.updatedAt)}>{d.updatedAt.toLocaleDateString('he-IL', { year: 'numeric', month: 'long', day: 'numeric' })}</time>
         </p>
         </div>
         <ArticleCover slug={d.slug} topic={d.topicHub} class="rounded-2xl border-2 border-ink bg-elev" />
