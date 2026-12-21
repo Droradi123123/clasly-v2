@@ -1,3 +1,4 @@
+import { authorPerson } from '@/data/author';
 import { SITE, BRAND_NAME, CONTACT_EMAIL, PHONE_E164, OFFERS, SOCIAL_PROFILES } from '@/config/site';
 
 export interface SeoProps {
@@ -134,7 +135,7 @@ export function articleSchema(opts: { title: string; description: string; path: 
     ...(opts.audience ? { audience: { '@type': 'EducationalAudience', educationalRole: opts.audience } } : {}),
     speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.lead', '.prose > p:first-of-type'] },
     isPartOf: { '@id': `${SITE.url}/#website` },
-    author: { '@id': `${SITE.url}/#organization` },
+    author: authorPerson(),
     publisher: { '@id': `${SITE.url}/#organization` },
   };
 }
