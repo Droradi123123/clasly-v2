@@ -23,14 +23,22 @@ const STATIC: { path: string; lastmod: string; priority: number }[] = [
   { path: '/ai-for', lastmod: '2026-10-29', priority: 0.7 },
   { path: '/tools/prompts', lastmod: '2026-10-29', priority: 0.8 },
   { path: '/tools/ai-roi-calculator', lastmod: '2026-10-29', priority: 0.8 },
-  { path: '/blog', lastmod: today(), priority: 0.8 },
-  { path: '/topics', lastmod: today(), priority: 0.7 },
   { path: '/accessibility', lastmod: '2026-10-23', priority: 0.2 },
   { path: '/privacy', lastmod: '2026-10-27', priority: 0.2 },
 ];
 
+/** The day the newest article changed: the real lastmod of /blog and /topics (never "today"). */
+async function latestPost(): Promise<string> {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const last = Math.max(0, ...posts.map((p) => p.data.updatedAt.getTime()));
+  return last ? iso(new Date(last)) : today();
+}
+
 export async function pagesUrls(): Promise<UrlEntry[]> {
+  const newest = await latestPost();
   return [
+    { loc: abs('/blog'), lastmod: newest, changefreq: 'daily' as const, priority: 0.8 },
+    { loc: abs('/topics'), lastmod: newest, changefreq: 'weekly' as const, priority: 0.7 },
     ...STATIC.map((s) => ({ loc: abs(s.path), lastmod: s.lastmod, changefreq: 'monthly' as const, priority: s.priority })),
     ...OFFER_PAGES.map((o) => ({ loc: abs(o.path), lastmod: o.updatedAt, changefreq: 'monthly' as const, priority: 0.95 })),
     ...COURSE_PAGES.map((c) => ({ loc: abs(c.path), lastmod: c.updatedAt, changefreq: 'monthly' as const, priority: 0.9 })),
