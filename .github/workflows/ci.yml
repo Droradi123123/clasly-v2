@@ -16,6 +16,8 @@ jobs:
       - run: npm run content:check
       - run: npm run check
       - run: npm run build
+      - name: Check built pages (H1, canonical, broken internal links)
+        run: node scripts/postbuild.mjs --strict
       - name: Verify SEO essentials in build output
         run: |
           test -f dist/client/robots.txt || (ls dist/client; exit 1)

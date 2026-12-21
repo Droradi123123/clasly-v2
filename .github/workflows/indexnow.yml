@@ -1,18 +1,33 @@
 name: IndexNow ping
-# After each push to main, wait for Cloudflare to deploy, then tell Bing (and engines that use Bing's index) about every URL.
+# After each push to main: tell Bing (and engines that use Bing's index) only about the pages
+# whose text changed. The live manifest is saved before Cloudflare finishes deploying, the new
+# one is built here, and the difference is sent once the live site serves the new build.
 on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      all:
+        description: Send every URL in the sitemaps
+        type: boolean
+        default: false
 jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
+      - name: Save the live manifest (before the deploy lands)
+        run: curl -sf https://realai.co.il/indexnow-manifest.json -o /tmp/old.json || echo '{}' > /tmp/old.json
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version-file: .node-version
+      - run: npm ci
+      - run: npm run build
+      - name: Pages that changed
+        run: node scripts/indexnow.mjs diff /tmp/old.json dist/client/indexnow-manifest.json /tmp/changed.txt
       - name: Wait for the Cloudflare deploy
-        run: sleep 240
+        run: node scripts/indexnow.mjs wait dist/client/indexnow-manifest.json
       - name: Ping IndexNow
-        run: node scripts/indexnow.mjs https://realai.co.il || true
+        run: |
+          if [ "${{ inputs.all }}" = "true" ]; then node scripts/indexnow.mjs all || true
+          else node scripts/indexnow.mjs submit /tmp/changed.txt || true; fi
