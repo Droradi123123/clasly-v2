@@ -75,7 +75,7 @@ Each one gets an article or a glossary term page.
 46. ~~שיתוף Artifacts ב-Claude: לבנות כלי קטן ולשתף אותו עם הצוות~~ ✅ `/blog/claude-artifacts-sharing`
 47. ~~Claude Meetings: סיכום פגישות מתוך היומן, מה הוא שומר ואיך מנהלים אותו~~ ✅ `/blog/claude-meetings-guide` (2026-12-15). Fallback pick: the search candidates were already assigned in the education target map, covered, or would cannibalize `/blog/ai-training-for-recruiters`.
 48. ~~ניהול Skills בארגון: איך מפיצים Skills לכל הצוות~~ ✅ `/blog/claude-skills-for-organizations` (2026-12-17). Fallback pick: the open D items are marked for the weekly review, and the data gaps were covered ("סדנת ai למנהלי תכניות לימוד" is already in the department heads article) or would cannibalize existing pages.
-49. מגבלות שימוש ב-Claude: למה נגמרות ההודעות ואיך עובדים חכם יותר (source: Claude Help Center "Usage limit best practices"; added 2026-12-06)
+49. ~~מגבלות שימוש ב-Claude: למה נגמרות ההודעות ואיך עובדים חכם יותר~~ ✅ `/blog/claude-usage-limits` (2026-12-22). Fallback pick: section E has no open items, the open D items are weekly-review items, and the only data gap ("סדנת ai למנהלי תכניות לימוד") is already covered by `/blog/ai-workshop-for-department-heads` (D22).
 50. יצירת קבצים ב-Claude: Excel, Word, PowerPoint ו-PDF מתוך שיחה (source: Claude Help Center "Create and edit files with Claude"; link with `/blog/ai-for-excel`)
 51. מצב קולי ב-Claude: לדבר עם AI בדרך לעבודה, מה עובד ומה לא (source: Claude Help Center "Use voice mode")
 52. Connectors ב-Claude: מה זה, איך מחברים ומה ההבדל בין מחשב לדפדפן (sources: Claude Help Center "Use connectors to extend Claude's capabilities", "When to use desktop and web connectors"; check overlap with `/blog/mcp-for-beginners` first)
