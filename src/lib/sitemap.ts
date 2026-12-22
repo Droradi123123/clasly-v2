@@ -17,7 +17,7 @@ const STATIC: { path: string; lastmod: string; priority: number }[] = [
   { path: '/about', lastmod: '2026-10-23', priority: 0.6 },
   { path: '/team', lastmod: '2026-10-23', priority: 0.5 },
   { path: '/contact', lastmod: '2026-10-23', priority: 0.7 },
-  { path: '/how-this-site-was-built', lastmod: '2026-10-23', priority: 0.7 },
+  { path: '/how-this-site-was-built', lastmod: '2026-12-22', priority: 0.7 },
   { path: '/glossary', lastmod: '2026-10-28', priority: 0.7 },
   { path: '/tools', lastmod: '2026-10-29', priority: 0.7 },
   { path: '/ai-for', lastmod: '2026-10-29', priority: 0.7 },
