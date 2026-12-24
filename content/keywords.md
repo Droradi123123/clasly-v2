@@ -88,6 +88,7 @@ Each one gets an article or a glossary term page.
 
 ## B. Commercial queries close to a purchase (leads)
 Each one gets an article that links to its money page, or a landing page. Don't repeat the RESERVED phrases.
+Lecture items follow `content/lectures-plan.md`: one audience per article, focus phrase "הרצאת AI ל<קהל>", never a query the plan's target map already assigns.
 
 34. ~~קורס n8n לצוותים~~ ✅ `/courses/n8n` (עמוד נחיתה)
 35. ~~קורס Claude Code לארגונים~~ ✅ `/courses/claude-code` (עמוד נחיתה)
@@ -98,6 +99,12 @@ Each one gets an article that links to its money page, or a landing page. Don't 
 40. ~~הכשרת AI למנהלים~~ ✅ covered by `/blog/ai-course-for-managers` (2026-11-14).
 41. תוכנית AI לתלמידים ולסטודנטים במוסד אקדמי. Skipped 2026-12-03: covered by `/blog/ai-course-for-universities-and-colleges` and the academic course guides. There is no schools offer, so the student side stays informational.
 42. ~~סדנת AI לחברת תעשייה וייצור: מנהלה, פיתוח וניהול ייצור, עם אוטומציה על המשימות היומיומיות~~ ✅ `/blog/ai-workshop-for-manufacturing` (2026-12-09). Fallback pick: the D1 search data was unreachable (Cloudflare connector not signed in). Added 2026-12-06 from a real inbound request by an industrial manufacturer (the first email lead), so it goes first in the next section B run. Link to `/workshops` and `/companies`; facts on formats only from `src/data/offers.ts`; never name the company.
+43. הרצאת העשרה על בינה מלאכותית לעובדים: מה מתאים לשעה אחת באמצע יום עבודה (added 2026-12-24, lectures plan; link to `/lectures` and `/blog/ai-lecture-for-employees-what-to-include`)
+44. הרצאת AI למשאבי אנוש: מה מראים לצוות HR ומה נשאר החלטה של אדם (added 2026-12-24; different format from `/blog/ai-workshop-for-hr-teams`, link both ways)
+45. הרצאת AI לצוות שיווק: דוגמאות, גבולות ומה עושים למחרת (added 2026-12-24; link with `/blog/ai-workshop-for-marketing-teams`)
+46. הרצאת AI לצוותי שירות לקוחות (added 2026-12-24; link with `/blog/ai-training-for-customer-service-teams`)
+47. הרצאת AI לאנשי כספים ולהנהלת חשבונות (added 2026-12-24; link with `/blog/accounting-firm-automation` and `/blog/ai-for-excel`)
+48. הרצאת AI ב-Zoom: איך מעבירים הרצאה מרחוק בלי לאבד את הקהל (added 2026-12-24; the format facts only from `src/data/offers.ts`)
 
 ## C. Glossary term pages ("מה זה X")
 Live:

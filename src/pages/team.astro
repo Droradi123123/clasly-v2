@@ -14,6 +14,6 @@ const roles = [
   <div class="grid gap-5 md:grid-cols-3">
     {roles.map((r) => <article class="card reveal p-6"><h2 class="h3">{r.title}</h2><ul class="mt-4 space-y-2 text-muted">{r.facts.map((f) => <li class="flex gap-2"><span class="text-accent">•</span>{f}</li>)}</ul></article>)}
   </div>
-  <p class="mt-8 max-w-3xl text-muted">כל מרצה וכל מנחה בצוות עובדים היום בתעשייה. זה תנאי סף. כך הדוגמאות בכיתה הן מהחודש האחרון, והתשובות לשאלות הקשות מגיעות מניסיון, לא מניחוש.</p>
+  <p class="mt-8 max-w-3xl text-muted">כל מרצה וכל מנחה בצוות עובדים היום בתעשייה. זה תנאי סף. כך הדוגמאות בכיתה הן מהחודש האחרון, והתשובות לשאלות הקשות מגיעות מניסיון, לא מניחוש. מחפשים מרצה AI לארגון או לכנס? האורך, הפורמט ותהליך ההזמנה בעמוד <a class="text-accent underline underline-offset-2" href="/lectures">הרצאה על בינה מלאכותית</a>.</p>
   <Fragment slot="after"><CTA whatsappMessage="שלום, אשמח לתאם שיחה עם הצוות על הרצאה או סדנה." trackLabel="team" /></Fragment>
 </PageLayout>

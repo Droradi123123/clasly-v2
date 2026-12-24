@@ -85,6 +85,7 @@
 | `content/STYLE.md` | כללי כתיבה |
 | `content/keywords.md` | מפת ביטויים ותור מאמרים (A: מידע, B: מסחרי, D: מ-Search Console, E: חינוך) |
 | `content/education-plan.md` | תוכנית אשכול החינוך ומפת היעד |
+| `content/lectures-plan.md` | תוכנית אשכול ההרצאות ומפת עמוד אחד לכל ביטוי |
 | `content/backlog.md` | מה נכתב |
 | `content/seo-agent/changelog.md` | כל שינוי של סוכן ה-SEO, להערכה אחרי 14 יום ומעלה |
 | `content/ux-agent/changelog.md` | כל שינוי של סוכן חוויית המשתמש, להערכה אחרי 14 יום ומעלה |
