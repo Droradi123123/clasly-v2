@@ -112,8 +112,36 @@ const topics = TOPICS.filter((t) => data.relatedTopics.includes(t.slug));
     </div>
   </section>
 
+  {(data.speakers || data.booking) && (
+    <section class="py-14 bg-elev/40" aria-labelledby="speakers-title">
+      <div class="container-x grid gap-10 md:grid-cols-2">
+        {data.speakers && (
+          <div>
+            <h2 id="speakers-title" class="h2">{data.speakers.title}</h2>
+            <p class="mt-6 text-lg">{data.speakers.text}</p>
+            <ul class="mt-5 space-y-3">
+              {data.speakers.points.map((pt) => <li class="flex gap-3"><span class="mt-1 text-accent" aria-hidden="true">✓</span><span>{pt}</span></li>)}
+            </ul>
+            <p class="mt-6"><a class="text-accent underline underline-offset-2" href={data.speakers.link.href}>{data.speakers.link.label}</a></p>
+          </div>
+        )}
+        {data.booking && (
+          <div>
+            <h2 class="h2">{data.booking.title}</h2>
+            <p class="mt-6 text-lg">{data.booking.intro}</p>
+            <ol class="mt-5 space-y-4">
+              {data.booking.steps.map((st, i) => (
+                <li class="flex gap-3"><span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[3px] bg-accent/15 text-xs font-bold text-accent" aria-hidden="true">{i + 1}</span><div><strong>{st.title}.</strong> <span class="text-muted">{st.text}</span></div></li>
+              ))}
+            </ol>
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
   {data.guides && (
-    <GuideLinks title={data.guides.title} intro={data.guides.intro} items={data.guides.items} tinted>
+    <GuideLinks title={data.guides.title} intro={data.guides.intro} items={data.guides.items} tinted={!(data.speakers || data.booking)}>
       <p class="mt-8 text-muted">לפי סוג הארגון: <a class="text-accent underline underline-offset-2" href="/companies">הכשרת AI לארגונים ולחברות</a> · <a class="text-accent underline underline-offset-2" href="/academia">קורסי וסדנאות AI לאוניברסיטאות ולמכללות</a></p>
     </GuideLinks>
   )}
