@@ -23,6 +23,7 @@ Each query has one target page. Every other page that mentions the topic links t
 | הרצאת AI ליזמים, הרצאת AI לסטארטאפים | `/blog/ai-lecture-for-entrepreneurs` | הרצאת AI ליזמים |
 | הרצאת AI למגייסים, הרצאות למגייסים, מרצה לבינה מלאכותית בגיוס | `/blog/ai-lecture-for-recruiters` | הרצאת AI למגייסים |
 | איך בוחרים מרצה בינה מלאכותית | `/blog/how-to-choose-an-ai-speaker` | איך בוחרים מרצה בינה מלאכותית |
+| הרצאת העשרה על בינה מלאכותית, הרצאת העשרה לעובדים על AI | `/blog/ai-enrichment-lecture-for-employees` | הרצאת העשרה על בינה מלאכותית |
 | יום עיון AI לעובדים | `/blog/ai-day-for-employees` | יום עיון AI לעובדים |
 
 Pages that rank for a lecture query but are not its target (`/companies`, `/team`, `/blog/ai-workshop-for-managers`, `/blog/ai-course-for-managers`, `/blog/ai-course-for-employees-sample-syllabus`, `/blog/ai-training-for-recruiters`) keep their own focus phrase and link to the target.

@@ -77,6 +77,7 @@ export const OFFER_PAGES: OfferPageData[] = [
         { label: 'יום עיון AI לעובדים', slug: 'ai-day-for-employees' },
         { label: 'איך בוחרים מרצה בינה מלאכותית', slug: 'how-to-choose-an-ai-speaker' },
         { label: 'AI למנהלים לא טכניים', slug: 'ai-for-non-technical-managers' },
+        { label: 'הרצאת העשרה על בינה מלאכותית', slug: 'ai-enrichment-lecture-for-employees' },
         { label: 'הרצאת AI לכנס מכירות', slug: 'ai-lecture-for-sales-conference' },
         { label: 'הרצאת AI ליזמים', slug: 'ai-lecture-for-entrepreneurs' },
         { label: 'הרצאת AI למגייסים', slug: 'ai-lecture-for-recruiters' },
@@ -103,7 +104,7 @@ export const OFFER_PAGES: OfferPageData[] = [
       ],
     },
     relatedTopics: ['ai-adoption', 'ai-agents', 'ai-for-managers'],
-    updatedAt: '2026-12-24',
+    updatedAt: '2026-12-27',
   },
   {
     slug: 'workshops',
