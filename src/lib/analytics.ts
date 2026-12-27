@@ -100,6 +100,11 @@ async function pullGa4(token: string, propertyId: string, startDate: string, end
   return { totals: totals[0] ?? {}, daily, channels, sources, landingPages, pages, events, devices, countries };
 }
 
+// The Search Console API sorts by clicks. With few clicks, a small rowLimit returns an arbitrary
+// sample of the zero-click rows, so we fetch widely and keep the rows with the most impressions.
+const topByImpressions = <T extends { impressions: number }>(rows: T[], keep: number): T[] =>
+  [...rows].sort((a, b) => b.impressions - a.impressions).slice(0, keep);
+
 async function pullGsc(token: string, site: string, startDate: string, endDate: string) {
   const base = `https://searchconsole.googleapis.com/webmasters/v3/sites/${encodeURIComponent(site)}`;
   const query = (dimensions: string[], rowLimit = 250, type = 'web') =>
@@ -109,9 +114,9 @@ async function pullGsc(token: string, site: string, startDate: string, endDate: 
   const [totals, daily, queries, pages, queryPages, devices, countries, sitemaps] = await Promise.all([
     query([], 1),
     query(['date'], 100),
-    query(['query'], 250),
-    query(['page'], 250),
-    query(['query', 'page'], 500),
+    query(['query'], 5000).then((rows) => topByImpressions(rows, 500)),
+    query(['page'], 1000).then((rows) => topByImpressions(rows, 250)),
+    query(['query', 'page'], 10000).then((rows) => topByImpressions(rows, 1000)),
     query(['device'], 5),
     query(['country'], 10),
     fetch(`${base}/sitemaps`, { headers: { authorization: `Bearer ${token}` } }).then((r) => r.json()).then((b: any) => b.sitemap ?? []),
