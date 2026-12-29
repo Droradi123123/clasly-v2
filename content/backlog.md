@@ -127,6 +127,7 @@ Create a draft with `npm run new-article -- "ביטוי" --slug slug --hub hub -
 119. ~~מגבלות שימוש ב-Claude: למה נגמרות ההודעות ואיך עובדים חכם יותר~~ ✅ `/blog/claude-usage-limits`
 120. ~~יצירת קבצים ב-Claude: אקסל, Word, מצגות ו-PDF מתוך שיחה~~ ✅ `/blog/claude-file-creation`
 121. ~~הרצאת העשרה על בינה מלאכותית: מה נכנס לשעה אחת~~ ✅ `/blog/ai-enrichment-lecture-for-employees`
+122. ~~מצב קולי ב-Claude: איך מדברים עם AI ומה עובד בעברית~~ ✅ `/blog/claude-voice-mode`
 
 ## n8n and agents
 41. איך בונים סוכן AI עם n8n לוואטסאפ
