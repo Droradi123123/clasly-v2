@@ -206,11 +206,12 @@ export const OFFER_PAGES: OfferPageData[] = [
         { label: 'קורס AI לעובדים: סילבוס לדוגמה', slug: 'ai-course-for-employees-sample-syllabus' },
         { label: 'קורס AI לסגל אקדמי', slug: 'ai-course-for-faculty' },
         { label: 'קורס AI לאוניברסיטאות ולמכללות: סילבוס ומחוון', slug: 'ai-course-for-universities-and-colleges' },
+        { label: 'קורס AI לעובדי אוניברסיטה ולסגל מנהלי', slug: 'ai-workshop-for-university-staff' },
         { label: 'בוטקמפ סוכני AI', slug: 'ai-agents-bootcamp-who-is-it-for' },
       ],
     },
     relatedTopics: ['ai-agents', 'building-with-ai', 'claude-code'],
-    updatedAt: '2026-11-10',
+    updatedAt: '2026-12-30',
   },
   {
     slug: 'executive',
