@@ -1,0 +1,141 @@
+---
+title: "Plugins ב-Claude: מה זה, איך מתקינים ומה מגדירים בארגון"
+slug: "claude-plugins-guide"
+description: "Plugins ב-Claude: חבילות של Skills, Connectors ותת-סוכנים. מה ההבדל ביניהם, איך מתקינים ומשתפים, ומה בעלי הארגון מגדירים לפני שמפיצים לכל הצוות."
+focusKeyPhrase: "Plugins ב-Claude"
+topicHub: "ai-adoption"
+relatedOffer: "/workshops"
+keywords: ["Plugins ב-Claude", "Claude Plugins", "פלאגינים ל-Claude", "עמוד Plugins ב-Claude", "Plugin marketplace", "התקנת Plugin ב-Claude"]
+publishedAt: 2026-12-31
+updatedAt: 2026-12-31
+faq:
+  - q: "מה זה Plugins ב-Claude?"
+    a: "Plugin הוא חבילה שמתאימה את Claude לתפקיד או לצוות. לפי מרכז העזרה של Claude, כל Plugin אורז Skills, Connectors ותת-סוכנים לחבילה אחת, כך שמקבלים סביבת עבודה מוכנה במקום להגדיר כל רכיב בנפרד."
+  - q: "באילו תוכניות Plugins זמינים?"
+    a: "בכל התוכניות. שיתוף Plugin עם אנשים מסוימים ופרסום לספריית הארגון זמינים בתוכניות Team ו-Enterprise, ושיתוף עם קבוצות זמין ב-Enterprise."
+  - q: "מה ההבדל בין Plugin ל-Skill?"
+    a: "Skill הוא רכיב אחד: הוראות לביצוע משימה. Plugin הוא חבילה שיכולה לכלול כמה Skills, יחד עם Connectors ותת-סוכנים. בעמוד Plugins החדש גם Skill בודד מוצג ככרטיס, ואפשר לסנן את הרשימה ל-Skills או ל-Connectors בלבד."
+  - q: "האם Plugin שהתקנתי בדפדפן עובד גם ב-Claude Code?"
+    a: "כן. Plugins נשמרים בחשבון ולא במחשב, ומסתנכרנים ל-Claude Code כשנכנסים עם אותו חשבון Claude. לפי מרכז העזרה נדרשת גרסה 2.1.273 ומעלה, והסנכרון חד-כיווני: הוא קורא מהחשבון ולא משנה בו דבר."
+  - q: "האם בטוח להתקין Plugin ממקור חיצוני?"
+    a: "רק ממקור שסומכים עליו. Plugin יכול לכלול שרת MCP מקומי שרץ במחשב עם ההרשאות של כל תוכנה אחרת. בתוכנית Enterprise סריקת Skills ו-Plugins בודקת תוכן זדוני בזמן התקנה ועדכון, אבל תוצאה תקינה אינה ערובה שה-Plugin בטוח מכל בחינה."
+  - q: "מה קורה ל-Connector כשמסירים Plugin?"
+    a: "הוא נשאר מחובר. לפי מרכז העזרה, הסרה של Plugin שאורז Skills ו-Connector לא מנתקת את ה-Connector, ולכן צריך לנתק אותו בנפרד."
+---
+
+Plugins ב-Claude הם חבילות מוכנות שמתאימות את Claude לתפקיד, לצוות או לחברה. כל Plugin אורז Skills, Connectors ותת-סוכנים לחבילה אחת, כך שבמקום להגדיר כל רכיב בנפרד מקבלים סביבת עבודה מוכנה מהשיחה הראשונה. הם זמינים בכל התוכניות, ומתקינים אותם מעמוד Plugins בסרגל הצד, שהחליף את התפריט Customize ואת שלוש הלשוניות הנפרדות של Skills, Connectors ו-Plugins.
+
+<div class="definition">**Plugin:** חבילה אחת שמתקינים ב-Claude ומוסיפה לו יכולות לתחום מסוים. היא יכולה לכלול Skills (הוראות לביצוע משימה), Connectors (חיבור לשירותים כמו מייל וקבצים) ותת-סוכנים. Plugin נשמר בחשבון, ולכן הוא זמין בצ׳אט, ב-Cowork וב-Claude Code.</div>
+
+המדריך הזה חלק ממרכז הנושא [הטמעת AI בארגון](/topics/ai-adoption), והוא מבוסס על מרכז העזרה של Claude.
+
+## מה ההבדל בין Plugin, Skill ו-Connector?
+
+שלושת המושגים מופיעים עכשיו באותו עמוד, ולכן קל להתבלבל ביניהם.
+
+| | Skill | Connector | Plugin |
+|---|---|---|---|
+| מה זה | הוראות לביצוע משימה מסוימת | חיבור של Claude לשירות חיצוני | חבילה שאורזת כמה רכיבים יחד |
+| איך מוסיפים | לוחצים Add בספרייה | לוחצים Connect ומאשרים גישה | בוחרים Plugin ולוחצים Add |
+| איך משתמשים | כפתור "+" או הקלדת "/" בשיחה | Claude פונה לשירות כשצריך | ה-Skills שבחבילה מופיעים תחת "+" ו-"/" |
+| מתי מתאים | משימה אחת שחוזרת | מידע שיושב במערכת אחרת | תפקיד שלם: מכירות, כספים, משאבי אנוש |
+
+<figure><a href="/blog/claude-plugins-guide/plugin-parts.png"><img src="/blog/claude-plugins-guide/plugin-parts.png" alt="מה יש בתוך Plugin אחד ב-Claude: שלושה סוגי רכיבים בהתקנה אחת. Skills, הוראות לביצוע משימה, פועלים בצ׳אט, ב-Cowork וב-Claude Code. Connectors, חיבור לכלי העבודה, פועלים בצ׳אט, ב-Cowork וב-Claude Code. תת-סוכנים, סוכנים לחלקי משימה, לא פועלים בצ׳אט אלא רק ב-Cowork וב-Claude Code" width="1600" height="940" loading="lazy" /></a><figcaption>Plugin אחד, שלושה סוגי רכיבים. תת-סוכנים ו-Hooks רצים ב-Cowork וב-Claude Code, ולא בצ׳אט.</figcaption></figure>
+
+לפי מרכז העזרה, ה-Skills והפקודות שבתוך Plugin עובדים בכל מקום: בצ׳אט בדפדפן, בלשונית Chat של Claude Desktop, ב-[Claude Cowork](/blog/what-is-claude-cowork) וב-Claude Code. תת-סוכנים ו-Hooks רצים רק ב-Cowork וב-Claude Code, ולכן בצ׳אט הם מופיעים באפור. מי שרוצה להבין כל רכיב בנפרד ימצא הסבר על Skills במדריך [Claude Skills](/blog/claude-skills-guide) ועל חיבורים במדריך [MCP למתחילים](/blog/mcp-for-beginners).
+
+## מה השתנה בעמוד Plugins החדש?
+
+עד לאחרונה היו ב-Claude שלוש לשוניות נפרדות. עכשיו הכל מנוהל מעמוד אחד:
+
+- **שם חדש.** Customize נקרא Plugins בסרגל הצד, בתפריט השיחה ובהגדרות.
+- **שלכם קודם.** ה-Plugins שכבר הוספתם מופיעים מעל אלה שאפשר לגלות, כולל Plugins של הארגון וכאלה ששותפו איתכם.
+- **סינון מהיר.** אפשר לצמצם את הרשימה ל-Skills או ל-Connectors. כל כרטיס מציין מאיזה סוג הוא.
+- **קטגוריות.** מעיינים לפי נושא, מחלקה, תעשייה או חיי היום-יום.
+- **תוויות.** Plugin ציבורי מסומן Verified או Community.
+
+השינוי זמין כבר בתוכניות Free, Pro, Max ו-Ultra. בתוכניות Team הוא מופץ בהדרגה מאז 30 בנובמבר 2026, וב-Enterprise בשבועות שאחרי. מה שכבר הותקן נשאר מותקן. אם אצלכם עדיין כתוב Customize, הצעדים שבהמשך זהים.
+
+## איך מתקינים Plugins ב-Claude?
+
+1. **פותחים את העמוד.** לוחצים על Plugins בסרגל הצד, או נכנסים ל-claude.ai/plugins.
+2. **עוברים ל-Discover.** שם מופיעים ה-Plugins הזמינים, כולל אלה שהארגון הפיץ.
+3. **בוחרים ולוחצים Add.** ה-Plugin נשמר בחשבון, לא במחשב.
+4. **משתמשים.** בשיחה מקלידים "/" או לוחצים על "+" כדי לראות את ה-Skills שה-Plugin הוסיף. ב-Cowork אפשר גם להריץ פקודה של Plugin בצורה `/plugin-name:command`.
+5. **מוצאים מה כבר יש.** תחת Your plugins לוחצים Show all, ומסננים לפי Skills או Connectors.
+
+לפי מרכז העזרה, Claude כולל ספרייה של Plugins לעבודת ידע: מכירות, כספים, משפט, שיווק, משאבי אנוש, הנדסה, עיצוב, תפעול וניתוח נתונים. כל אחד מגיע עם ה-Skills וה-Connectors שמתאימים לתחום. ה-Plugins מאורגנים ב-marketplaces: Knowledge Work מתווסף כברירת מחדל, ואפשר להוסיף אחרים של Anthropic, כמו Financial Services או Legal, או marketplace ממאגר קוד.
+
+ב-Cowork אפשר גם להתאים Plugin מותקן: פותחים אותו, לוחצים Customize בפינה העליונה, ו-Claude פותח משימה שבה מתאימים יחד את ה-Skills וה-Connectors לדרך העבודה שלכם. מי שרוצה לבנות Plugin מאפס יכול להיעזר ב-Plugin בשם Plugin Create.
+
+מי שעובד גם עם [Claude Code](/blog/how-to-install-claude-code) מקבל את אותם Plugins שם. הסנכרון רץ פעם אחת בכל הפעלה של Claude Code, והוא לא פועל כשנכנסים עם מפתח API.
+
+## איך משתפים Plugin עם הצוות?
+
+יש שלוש דרכים, והן שונות במי ששולט ב-Plugin אחר כך.
+
+| דרך | למי | מי שולט אחר כך |
+|---|---|---|
+| שיתוף עם אנשים מסוימים | Team ו-Enterprise | מי שבנה. אפשר להפסיק לשתף בכל רגע |
+| שיתוף עם קבוצה | Enterprise | מי שבנה |
+| פרסום לספריית הארגון (Publish to org) | Team ו-Enterprise | הארגון. עדכון דורש פרסום מחדש |
+
+Plugin משותף מופיע אצל המקבלים תחת Shared with you, כבוי עד שהם מדליקים אותו, ועם שם הבעלים. הוא לקריאה בלבד: אפשר להשתמש בו ולא לערוך. כשהבעלים מעדכן, המקבלים מקבלים את הגרסה החדשה בשימוש הבא. אפשר לשתף רק Plugin שבניתם או העליתם בעצמכם, ולא כזה שהוספתם מ-marketplace.
+
+בפרסום לארגון, אם נדרשת סקירה, בעלים בודק את ה-Plugin לפני שהוא מופיע בספרייה, ובוחר מי יקבל אותו.
+
+## מה בעלי הארגון צריכים להגדיר?
+
+בתוכניות Team ו-Enterprise בעלים מפיצים Plugins דרך marketplaces, ב-Organization settings תחת Plugins & skills. לכל Plugin קובעים אחת מארבע העדפות התקנה:
+
+| העדפה | מה קורה אצל העובדים |
+|---|---|
+| Installed by default | מותקן מראש לכולם. אפשר לכבות |
+| Available to install | מופיע ב-Discover, וכל אחד מוסיף בעצמו |
+| Required | מותקן מראש, ואי אפשר לכבות או להסיר |
+| Not available | מוסתר לגמרי. מתאים לבדיקה לפני הפצה |
+
+ארבע נקודות שכדאי לסגור לפני שמפיצים:
+
+1. **Required מגיע גם למחשב.** Plugins במצב Installed by default או Required מותקנים גם ב-Claude Code של מי שנכנס עם חשבון Claude. שם ה-Hooks, תת-הסוכנים ושרתי ה-[MCP](/glossary/mcp) רצים על המחשב של העובד. מרכז העזרה ממליץ לבדוק את ה-Hooks של Plugin לפני שמסמנים אותו Required.
+2. **Skills כבויים חוסמים Plugins.** מאז 30 בנובמבר, ארגון שכיבה את Skills חוסם גם Plugins ב-Claude Desktop. כדי ש-Plugins יעבדו בצ׳אט צריך גם להפעיל Cloud code execution and file creation.
+3. **סריקה.** בתוכנית Enterprise, סריקת Skills ו-Plugins בודקת תוכן זדוני בכל העלאה או עריכה, ומחזירה אחת משלוש תוצאות: pass, warn או fail. Plugin שנכשל נחסם. הסריקה לא חלה על שרתי MCP.
+4. **קבוצות.** ב-Enterprise אפשר לקבוע העדפה שונה לכל קבוצה. כשעובד שייך לשתי קבוצות עם העדפות שונות, חלה ההעדפה המתירנית יותר.
+
+איך מפיצים Skills בודדים ומה ההבדל בין שיתוף להפצה מרכזית, במדריך [ניהול Skills בארגון](/blog/claude-skills-for-organizations).
+
+## אילו כללים כדאי לקבוע לצוות לפני שמתקינים?
+
+זה נוסח קצר שאפשר להעתיק לנוהל הפנימי ולהתאים:
+
+```
+כללי Plugins בצוות
+1. מתקינים Plugins רק מהספרייה של הארגון או מ-marketplace שאושר.
+2. לפני התקנה של Plugin חיצוני: בודקים מי בנה אותו, אילו Connectors הוא מוסיף, והאם יש בו שרת MCP מקומי.
+3. Connector למערכת עם מידע על לקוחות או עובדים מחברים רק אחרי אישור של [שם התפקיד].
+4. כשמסירים Plugin, מנתקים גם את ה-Connectors שהגיעו איתו.
+5. Plugin שנבנה בצוות משתפים קודם עם שני אנשים, ורק אחרי שבועיים מגישים לפרסום בארגון.
+6. אחת לרבעון עוברים על רשימת ה-Plugins המותקנים ומסירים את מה שלא בשימוש.
+```
+
+את הכללים האלה כדאי לחבר ל[מדיניות שימוש ב-AI בארגון](/blog/ai-usage-policy-template), כדי שלא יהיו שני מסמכים שסותרים זה את זה.
+
+## אילו טעויות נפוצות כדאי להכיר?
+
+- **להסיר Plugin ולחשוב שהגישה נסגרה.** ה-Connector נשאר מחובר עד שמנתקים אותו בנפרד.
+- **לסמן Required בלי לקרוא את ה-Hooks.** Plugin כזה רץ על המחשבים של העובדים ב-Claude Code, ואי אפשר לכבות אותו שם.
+- **לסמוך על הסריקה כאישור בטיחות.** היא מחפשת סוג אחד של סיכון, Plugins שנבנו כדי לנצל את הגישה שקיבלו. היא לא תופסת Plugin שמתנהג אחרת ממה שהתכוונתם בלי להיות זדוני.
+- **לצפות שתת-סוכן יעבוד בצ׳אט.** אם Plugin נשען על תת-סוכנים או על Hooks, עובדים איתו ב-Cowork או ב-Claude Code.
+- **להתקין הכל.** Plugin שלא משתמשים בו הוא עוד גישה שצריך לנהל. מתחילים מ-Plugin אחד לתפקיד אחד.
+
+## איך ממשיכים מכאן?
+
+בוחרים צוות אחד ו-Plugin אחד מהספרייה, עובדים איתו שבועיים, ורק אז מחליטים מה להפיץ לכולם ובאיזו העדפת התקנה. רוצים שהצוות יתרגל את זה על המשימות האמיתיות שלו, יחד עם שאר היכולות של Claude? [לסדנאות AI לארגונים](/workshops).
+
+## מקורות
+
+- [Manage plugins, skills, and connectors from one Plugins page](https://support.claude.com/en/articles/17740565-manage-plugins-skills-and-connectors-from-one-plugins-page), מרכז העזרה של Claude
+- [Use plugins in Claude](https://support.claude.com/en/articles/13837440-use-plugins-in-claude), מרכז העזרה של Claude
+- [Browse skills, connectors, and plugins in one directory](https://support.claude.com/en/articles/14328846-browse-skills-connectors-and-plugins-in-one-directory), מרכז העזרה של Claude
+- [Manage plugins for your organization](https://support.claude.com/en/articles/13837433-manage-plugins-for-your-organization), מרכז העזרה של Claude
+- [Get started with skill and plugin scanning](https://support.claude.com/en/articles/15927065-get-started-with-skill-and-plugin-scanning), מרכז העזרה של Claude
