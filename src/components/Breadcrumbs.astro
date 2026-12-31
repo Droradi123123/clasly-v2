@@ -1,13 +1,18 @@
 ---
+/**
+ * On phones the current page's crumb is hidden: it repeats the H1 right below it and wrapped to two or three lines.
+ * From sm up the full trail shows. The JSON-LD breadcrumb is built separately and always holds every item.
+ */
 interface Props { items: { name: string; path: string }[] }
 const { items } = Astro.props;
+const last = items.length - 1;
 ---
 <nav aria-label="פירורי לחם" class="text-sm text-muted">
   <ol class="flex flex-wrap items-center gap-1">
     {items.map((it, i) => (
-      <li class="flex items-center gap-1">
-        {i < items.length - 1 ? <a href={it.path} class="hover:text-accent">{it.name}</a> : <span aria-current="page" class="text-fg">{it.name}</span>}
-        {i < items.length - 1 && <span aria-hidden="true">/</span>}
+      <li class={`items-center gap-1 ${i === last && last > 0 ? 'hidden sm:flex' : 'flex'}`}>
+        {i < last ? <a href={it.path} class="hover:text-accent">{it.name}</a> : <span aria-current="page" class="text-fg">{it.name}</span>}
+        {i < last && <span aria-hidden="true" class={i === last - 1 ? 'hidden sm:inline' : ''}>/</span>}
       </li>
     ))}
   </ol>
